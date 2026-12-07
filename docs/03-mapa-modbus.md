@@ -13,13 +13,14 @@ Este es el mapa que uso en el firmware, sacado de observar la máquina con el ma
 
 ## Registros 3X — lectura (función 0x04)
 
-Estos son los que el firmware expone como sensores:
+Estos son los que tengo identificados. El firmware los lee todos salvo los dos marcados con ✱, que están anotados pero no se exponen como entidad:
 
 | Dir | Tipo | Escala | Qué es |
 |---|---|---|---|
-| 9 | U16 | bits | Modo actual (bit2 ACS, bit1 calefacción, bit0 refrigeración) |
-| 38 | U16 | bits | Estado del sistema (desinfección, anticongelación, descongelación, retorno de aceite, temp baja no arranca…) |
-| 40 | S16 | ÷10 | Temp ambiente interior |
+| 3 | U16 | 0–3 | Modo de control: 0 agua fija · 1 agua + curva · 2 ambiente fija · 3 ambiente + curva |
+| 9 ✱ | U16 | bits | Modo actual (bit2 ACS, bit1 calefacción, bit0 refrigeración) |
+| 38 | U16 | bits | Estado del sistema: bit1 retorno de aceite · bit2 descongelación · bit3 anticongelación · bit4 desinfección · bit11 temp baja (no arranca) |
+| 40 ✱ | S16 | ÷10 | Temp ambiente interior |
 | 42 | S16 | ÷10 | Temp **agua de entrada** (TA) |
 | 43 | S16 | ÷10 | Temp **agua de salida** (TB) |
 | 44 | S16 | ÷10 | Temp **depósito de inercia** (TE1) |

@@ -7,7 +7,11 @@ Cuando adoptas el dispositivo, en Home Assistant te aparecen dos grandes grupos:
 - **Temperaturas**: agua de entrada (TA) y salida (TB), depósito de inercia (TE1), ACS (TW), batería exterior (T3), ambiente exterior (T4), descarga del compresor (TP), aspiración (TH) y el objetivo de salida de agua (TOut).
 - **Circuito frigorífico**: alta y baja presión, corriente y frecuencia del compresor, apertura de la EXV, velocidad del ventilador.
 - **Hidráulico**: caudal de agua, PWM y estado de la bomba, válvula de 4 vías, presión de agua.
-- **Estado y diagnóstico**: descongelación, anticongelación, retorno de aceite, desinfección… y los **códigos** de avería/protección ya traducidos a texto (ver [4) Códigos E/P](04-codigos-averia-proteccion.md)).
+- **Estado y diagnóstico**: descongelación, anticongelación, retorno de aceite, desinfección, «temp baja (no arranca)», dos avisos generales (**Avería** y **Protección activa**) y los **códigos** de avería/protección ya traducidos a texto (ver [4) Códigos E/P](04-codigos-averia-proteccion.md)).
+
+En Home Assistant todas llevan delante el prefijo `Aero ·` (por ejemplo `Aero · Agua entrada TA`).
+
+> Hasta que llega la primera lectura del bus (unos segundos tras arrancar) las entidades salen como *Desconocido*. Si se quedan así, el bus no está comunicando: repasa la [guía 1, paso 8](01-conexiones-fisicas.md#paso-8--si-no-comunica-lo-normal-la-primera-vez).
 
 ## Lo que tocas (control)
 
@@ -21,8 +25,8 @@ Cuando adoptas el dispositivo, en Home Assistant te aparecen dos grandes grupos:
 | **Consigna ambiente** (number) | Temperatura ambiente objetivo (para control por curva) |
 | **Consigna ACS** (number) | Temperatura objetivo del ACS |
 | **Silencio** (select) | Apagado · Nivel 1 · Nivel 2 |
-| **Antilegionela** (switch) | Ciclo de desinfección del ACS |
-| **Apoyo eléctrico** (switch) | Resistencia eléctrica de apoyo forzada |
+| **Desinfección ACS** (switch) | Ciclo antilegionela del ACS |
+| **Calentador apoyo** (switch) | Resistencia eléctrica de apoyo forzada |
 
 ### Consigna de agua vs consigna de ambiente
 
@@ -33,7 +37,8 @@ Un sensor informativo, **Modo de control**, te dice en cuál está ahora mismo: 
 ### Un par de avisos
 
 - **Silencio** tiene tres estados (apagado / nivel 1 / nivel 2). El nivel 2 es el más silencioso.
-- **Apoyo eléctrico**: consume bastante. Si lo pones en el panel, mételo con confirmación para no darle sin querer.
+- **Calentador apoyo** (la resistencia eléctrica): consume bastante. Si lo pones en el panel, mételo con confirmación para no darle sin querer.
+- **Silencio** reescribe el registro de «funciones extra» entero, así que el firmware no deja cambiarlo hasta haber leído ese registro al menos una vez. Si acabas de arrancar la placa y no responde, espera unos segundos.
 
 ## Las tarjetas del panel
 
@@ -41,7 +46,9 @@ Este es el panel que uso yo, montado solo con tarjetas *tile* nativas de Home As
 
 <img src="imgs/panel-home-assistant.png" alt="Panel de la aerotermia en Home Assistant" width="520">
 
-El YAML, para pegarlo en una tarjeta manual (o sección por sección con el editor visual). Los `entity_id` pueden variar según cómo hayas llamado al dispositivo al adoptarlo: compruébalos en **Ajustes → Dispositivos y servicios → ESPHome → Aerotermia** y ajusta.
+El YAML, para pegarlo en una tarjeta manual (o sección por sección con el editor visual).
+
+> **Ojo con los `entity_id`.** Home Assistant suele anteponer el nombre del dispositivo, así que en una instalación nueva lo normal es que te salgan como `number.aerotermia_rs485_aero_consigna_ambiente` en lugar de `number.aero_consigna_ambiente`. Míralos en **Ajustes → Dispositivos y servicios → ESPHome → Aerotermia RS485** y cambia los del ejemplo por los tuyos; si no, las tarjetas salen como «Entidad no encontrada».
 
 ```yaml
 type: grid

@@ -12,6 +12,8 @@ secrets.yaml
 build/
 *.bin
 *.ota.bin
+.venv/
+venv/
 
 # Sistema
 .DS_Store
