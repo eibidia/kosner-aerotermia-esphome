@@ -4,54 +4,46 @@
 
 ## Lo que vas a montar
 
-Un **ESP32‑S3** habla con un **módulo RS485**, y ese módulo se conecta al bus Modbus de la **placa de control** de la aerotermia. Nada más. El ESP se alimenta a 5 V, se conecta a tu WiFi y aparece en Home Assistant.
+Una **Waveshare ESP32-S3-RS485-CAN** hace de pasarela: lleva el ESP32-S3 y un transceptor **RS485 aislado** en la misma placa, y se conecta al bus Modbus de la **placa de la unidad exterior** de la aerotermia. Entre el ESP y el RS485 no hay que cablear nada: solo **dos hilos al bus (A/B)** y la alimentación. Se conecta a tu WiFi y aparece en Home Assistant.
 
 El bus de esta máquina va en **Modbus RTU, dirección de esclavo 251, 9600 baudios, 8 datos, sin paridad, 2 stop (8N2)**.
 
 ## Materiales
 
-- Placa **ESP32‑S3** (en ESPHome: `board: esp32-s3-devkitc-1`).
-- **Módulo RS485** TTL↔RS485 con pin de dirección **DE/RE** (tipo MAX485).
-- **Alimentador 220 V → 5 V** (o alimentar el ESP por USB).
-- Unos **cables dupont** hembra‑hembra para unir ESP y módulo.
-- **Par trenzado** para tirar el bus A/B hasta la placa de la aerotermia.
+- Una **Waveshare ESP32-S3-RS485-CAN** (en ESPHome: `board: esp32-s3-devkitc-1`, 16 MB de flash). [Documentación de Waveshare](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN)
+- **Alimentación**: por **USB-C** (5 V) o por su **borne de 7 a 36 V CC**. **Solo una de las dos a la vez**: Waveshare avisa de que usar las dos puede dañar el módulo.
+- **Par trenzado** para tirar el bus A/B hasta la placa de la unidad exterior.
 - Un destornillador pequeño para los bornes.
-
-| Producto | Enlace |
-|---|---|
-| Módulo RS485 | https://es.aliexpress.com/item/1005010436682293.html |
-| Alimentador 220 V → 5 V | https://es.aliexpress.com/item/1005007088963278.html |
 
 ---
 
 # Paso a paso
 
-## Paso 1 · Identifica los pines del módulo RS485
+## Paso 1 · Conoce la placa
 
-Un módulo RS485 típico tiene los pines en **dos lados**:
+La Waveshare lleva todo en **bornes de tornillo**. Lo que te interesa:
 
-- **Lado micro (hacia el ESP32):** `VCC`, `GND`, `DI`, `DE`, `RE`, `RO`.
-- **Lado bus (hacia la máquina):** `A` (o `A+` / `D+`) y `B` (o `B−` / `D−`).
+- **Alimentación**: borne de 7 a 36 V CC (positivo y negativo), o USB-C de 5 V.
+- **RS485**: borne con **`A+`** y **`B−`**. Es el que va a la aerotermia.
+- **Jumper de 120 Ω**: activa la resistencia de terminación del RS485 (lo retomamos en el Paso 8).
+- **LED**: `PWR` en rojo. En el RS485, **verde cuando el ESP transmite y azul cuando recibe**.
+- También tiene un borne **CAN** (`H` / `L`): aquí no se usa.
 
-Si tu módulo trae `DE` y `RE` como pines separados, los vas a **unir** en un solo cable (van juntos al mismo GPIO).
+## Paso 2 · Los pines ya vienen resueltos
 
-## Paso 2 · Cablea el ESP32 ↔ módulo RS485
+El ESP y el transceptor RS485 ya están unidos dentro de la placa, así que **no hay que cablear nada entre ellos**. El firmware de este repo usa los pines de la Waveshare:
 
-Con el ESP y el módulo **sin alimentar**, une pin a pin con los dupont:
+| Función | ESP32-S3 |
+|---|---|
+| TX (hacia el bus) | **GPIO17** |
+| RX (desde el bus) | **GPIO18** |
+| Control de dirección (enviar/recibir) | **GPIO21** |
 
-| Módulo RS485 | ESP32‑S3 | Para qué sirve |
-|---|---|---|
-| `VCC` | **5 V** | alimenta el transceptor (el MAX485 necesita 5 V) |
-| `GND` | **GND** | masa común |
-| `DI` (Driver In) | **GPIO17** (TX) | lo que el ESP transmite |
-| `RO` (Receiver Out) | **GPIO18** (RX) | lo que el ESP recibe |
-| `DE` + `RE` (unidos) | **GPIO21** | conmuta entre enviar y recibir |
-
-Repásalo un par de veces: **DI a TX, RO a RX** (no al revés) y **DE+RE juntos** a GPIO21. Es el 90 % de los fallos.
+No tienes que tocar nada: el YAML del repo ya los trae.
 
 ## Paso 3 · Prepara el cable del bus
 
-Corta un tramo de **par trenzado** (los dos hilos de un par) para ir del módulo hasta la placa. Cuanto más corto y limpio, mejor. Pela unos milímetros en cada punta.
+Corta un tramo de **par trenzado** (los dos hilos de un par) para ir de la Waveshare hasta la placa. Cuanto más corto y limpio, mejor. Pela unos milímetros en cada punta.
 
 ## Paso 4 · Localiza los bornes en la placa de la unidad exterior
 
@@ -66,16 +58,18 @@ Corta un tramo de **par trenzado** (los dos hilos de un par) para ir del módulo
 
 ## Paso 5 · Conecta A/B del módulo a H1/H2
 
-| Módulo RS485 | Borne de la aerotermia |
+| Waveshare (borne RS485) | Borne de la aerotermia |
 |---|---|
-| `A` (D+) | **H2** |
-| `B` (D−) | **H1** |
+| `A+` (D+) | **H2** |
+| `B−` (D−) | **H1** |
 
-Aprieta bien cada borne. En **mi** instalación funcionó con **H2 → A(D+)** y **H1 → B(D−)**; el manual no lo deja claro. Si al final no comunica, comprueba primero que estás en la placa de la unidad exterior y después **invierte A/B** (ver Paso 8).
+Aprieta bien cada borne. En **mi** instalación funcionó con **H2 → A+ (D+)** y **H1 → B− (D−)**; el manual no lo deja claro. Si al final no comunica, comprueba primero que estás en la placa de la unidad exterior y después **invierte A/B** (ver Paso 8).
 
-## Paso 6 · Alimenta el ESP32
+## Paso 6 · Alimenta la Waveshare
 
-Conecta el ESP a los **5 V** (por el alimentador o por USB). Aún **no** enciendas la máquina; primero comprueba que el ESP arranca y coge WiFi (lo verás en ESPHome). Ya lo flashearemos en la [siguiente guía](02-configuracion-esphome.md).
+Alimenta la placa por **USB-C** (5 V) o por su **borne de 7 a 36 V**, pero **no por los dos a la vez**. Yo la tengo con una fuente de unos 12 V en carril DIN; por USB me daba problemas. Para el primer flasheo (guía 2) usa el USB-C y deja libre el borne de alimentación.
+
+Aún **no** enciendas la máquina; primero comprueba que el ESP arranca (LED `PWR` rojo) y coge WiFi (lo verás en ESPHome). Ya lo flashearemos en la [siguiente guía](02-configuracion-esphome.md).
 
 ## Paso 7 · Enciende la máquina y comprueba
 
@@ -87,11 +81,10 @@ Ve probando en este orden:
 
 1. **Comprueba que estás en la placa de la unidad exterior**, la del compresor. La regleta de la unidad interior es idéntica y no contesta (ver el aviso del Paso 4).
 2. **Invierte A/B**: cambia el hilo de `H1` por el de `H2`. Es el error número uno una vez que estás en la placa buena.
-3. Revisa que **DI→GPIO17** y **RO→GPIO18** no están cruzados.
-4. Confirma que `DE` y `RE` están **unidos** y van a **GPIO21**.
-5. Comprueba que la **dirección de esclavo es 251** y la velocidad **9600 8N2** en el firmware.
-6. Asegúrate de que el módulo tiene **5 V** de verdad y la **masa (GND) es común** con el ESP.
-7. Si usas la **Waveshare ESP32-S3-RS485-CAN**, prueba el **jumper de 120 Ω** puesto y quitado. Viene puesto de fábrica: hay quien lo tiene funcionando con él (a mí me funciona así) y quien lo tiene funcionando sin él.
+3. Mira los **LED del RS485**: el verde se enciende cuando el ESP transmite y el azul cuando recibe. Si solo ves verde y nunca azul, no hay respuesta del bus: repasa los puntos 1 y 2.
+4. Comprueba en el firmware la **dirección de esclavo 251**, la velocidad **9600 8N2** y los pines (**TX GPIO17**, **RX GPIO18**, `flow_control_pin: GPIO21`). El YAML del repo ya los trae.
+5. Asegúrate de que la placa está **alimentada** (LED `PWR` rojo) por **una sola vía**, USB-C o borne, no las dos.
+6. Prueba el **jumper de 120 Ω** puesto y quitado. Waveshare indica que viene sin puente, pero algunas placas llegan con él puesto de fábrica: hay quien lo tiene funcionando con él (a mí me funciona así) y quien lo tiene funcionando sin él.
 
 ---
 
@@ -99,31 +92,14 @@ Ve probando en este orden:
 
 ```mermaid
 flowchart LR
-  subgraph ESP[ESP32-S3]
-    e17[GPIO17 TX]
-    e18[GPIO18 RX]
-    e21[GPIO21 DE/RE]
-    e5[5V]
-    eg[GND]
-  end
-  subgraph RS[Modulo RS485]
-    di[DI]
-    ro[RO]
-    dere[DE + RE]
-    vcc[VCC]
-    rg[GND]
-    a[A D+]
-    b[B D-]
+  subgraph W[Waveshare ESP32-S3-RS485-CAN]
+    a[RS485 A+ D+]
+    b[RS485 B- D-]
   end
   subgraph M[Placa unidad exterior]
     h2[H2]
     h1[H1]
   end
-  e17 --- di
-  e18 --- ro
-  e21 --- dere
-  e5 --- vcc
-  eg --- rg
   a --- h2
   b --- h1
 ```
@@ -131,8 +107,8 @@ flowchart LR
 ## Buenas prácticas de RS485
 
 - **Par trenzado** para A/B, cable corto. Si el tramo es largo (yo tengo unos 12 m), usa cable **apantallado y trenzado**, por ejemplo un BUS/KNX de 2 hilos. Lo comprobé con el osciloscopio: con otro tipo de cable es probable que haya errores de lectura.
-- Si el bus es largo o va inestable, activa la **resistencia de terminación de 120 Ω** del módulo (suele ser un jumper) en el extremo del bus.
-- Compartir la **masa** entre ESP y máquina da estabilidad; si las tierras son distintas, valóralo con cuidado.
+- La **resistencia de terminación de 120 Ω** de la Waveshare se activa con un jumper. Si el bus es largo o va inestable, pruébala puesta; si no comunica, pruébala también quitada (ver Paso 8).
+- El RS485 de la Waveshare va **aislado**: en la foto del Paso 4 solo hay dos hilos, A y B, sin hilo de masa.
 
 ---
 

@@ -27,7 +27,7 @@ Recuerda: `secrets.yaml` no se sube al repo (está en `.gitignore`).
 Coloca [`esphome/aerotermia.yaml`](../esphome/aerotermia.yaml) en tu ESPHome, junto a `secrets.yaml`. Un par de cosas que quizá quieras tocar antes:
 
 - El nombre del dispositivo y la IP fija (o quita el bloque `manual_ip:` y tira de DHCP).
-- Comprueba que los pines del `uart` (TX GPIO17, RX GPIO18) y el `flow_control_pin: GPIO21` coinciden con tu montaje.
+- Con la Waveshare no hay que tocar los pines: el `uart` (TX GPIO17, RX GPIO18) y el `flow_control_pin: GPIO21` son los de la placa. Si usas otra, compruébalos.
 
 ## Paso 3 — el primer flasheo va por USB
 
@@ -35,7 +35,9 @@ La placa viene virgen, así que la **primera vez hay que grabarla por cable USB*
 
 A partir de ahí, **el resto de actualizaciones ya son por OTA** (por WiFi), sin cables.
 
-> Si no aparece el puerto serie, casi siempre es el cable: muchos cables USB son solo de carga y no llevan datos. Prueba otro.
+> Si no aparece el puerto serie, casi siempre es el cable: muchos cables USB son solo de carga y no llevan datos. Prueba otro. Si sigue sin entrar, pon la placa en modo descarga: mantén pulsado `BOOT`, pulsa `RESET`, suelta `RESET` y luego `BOOT`.
+
+> Para este primer flasheo alimenta la Waveshare solo por el USB-C. No la conectes a la vez al borne de 7 a 36 V: puede dañarla.
 
 ## Paso 4 — adoptarla en Home Assistant
 

@@ -35,7 +35,7 @@ wifi:
 captive_portal:
 
 # === MODBUS LECTURA — Aerotermia KOSNER AQUARIS D HT R290 ===
-# Cableado: H1->A+  H2->B-  | 9600 8N2 | dir 251 | func 0x04 (3X) | invertir H1/H2 si no comunica
+# Cableado (placa de la unidad exterior): A+ -> H2  B- -> H1  | 9600 8N2 | dir 251 | func 0x04 (3X) | si no comunica, invertir A/B
 uart:
   id: mod_uart
   tx_pin: GPIO17
