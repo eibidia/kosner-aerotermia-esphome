@@ -53,9 +53,11 @@ Repásalo un par de veces: **DI a TX, RO a RX** (no al revés) y **DE+RE juntos*
 
 Corta un tramo de **par trenzado** (los dos hilos de un par) para ir del módulo hasta la placa. Cuanto más corto y limpio, mejor. Pela unos milímetros en cada punta.
 
-## Paso 4 · Localiza los bornes en la placa de la aerotermia
+## Paso 4 · Localiza los bornes en la placa de la unidad exterior
 
-**Con la máquina apagada y sin tensión**, abre la tapa y busca el bloque de bornes de señal débil. Verás una regleta rotulada **`GND · L_A · L_B · H1 · H2`**.
+**Con la máquina apagada y sin tensión**, abre la tapa de la **unidad exterior**, la que lleva el compresor, y busca el bloque de bornes de señal débil. Verás una regleta rotulada **`GND · L_A · L_B · H1 · H2`**.
+
+> **Ojo: hay dos regletas iguales.** El monobloc tiene otra placa, en el depósito o unidad interior, con la misma regleta `GND · L_A · L_B · H1 · H2`. Ahí va el mando cableado y los `H1`/`H2` quedan libres, pero el Modbus **no contesta** (en las pruebas del [issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2) no llegaba ni un byte). El bus bueno es el de la placa de la unidad exterior.
 
 - **`H1` y `H2`** → es el bus **Modbus** que vamos a usar. ✅
 - `L_A` / `L_B` → es para el **mando cableado**. **No los toques.**
@@ -69,7 +71,7 @@ Corta un tramo de **par trenzado** (los dos hilos de un par) para ir del módulo
 | `A` (D+) | **H2** |
 | `B` (D−) | **H1** |
 
-Aprieta bien cada borne. En **mi** instalación funcionó con **H2 → A(D+)** y **H1 → B(D−)**; el manual no lo deja claro. Si al final no comunica, lo primero es **invertir A/B** (ver Paso 8).
+Aprieta bien cada borne. En **mi** instalación funcionó con **H2 → A(D+)** y **H1 → B(D−)**; el manual no lo deja claro. Si al final no comunica, comprueba primero que estás en la placa de la unidad exterior y después **invierte A/B** (ver Paso 8).
 
 ## Paso 6 · Alimenta el ESP32
 
@@ -83,11 +85,13 @@ Vuelve a dar tensión a la aerotermia. Con el firmware ya cargado (guía 2), en 
 
 Ve probando en este orden:
 
-1. **Invierte A/B**: cambia el hilo de `H1` por el de `H2`. Es el error número uno.
-2. Revisa que **DI→GPIO17** y **RO→GPIO18** no están cruzados.
-3. Confirma que `DE` y `RE` están **unidos** y van a **GPIO21**.
-4. Comprueba que la **dirección de esclavo es 251** y la velocidad **9600 8N2** en el firmware.
-5. Asegúrate de que el módulo tiene **5 V** de verdad y la **masa (GND) es común** con el ESP.
+1. **Comprueba que estás en la placa de la unidad exterior**, la del compresor. La regleta de la unidad interior es idéntica y no contesta (ver el aviso del Paso 4).
+2. **Invierte A/B**: cambia el hilo de `H1` por el de `H2`. Es el error número uno una vez que estás en la placa buena.
+3. Revisa que **DI→GPIO17** y **RO→GPIO18** no están cruzados.
+4. Confirma que `DE` y `RE` están **unidos** y van a **GPIO21**.
+5. Comprueba que la **dirección de esclavo es 251** y la velocidad **9600 8N2** en el firmware.
+6. Asegúrate de que el módulo tiene **5 V** de verdad y la **masa (GND) es común** con el ESP.
+7. Si usas la **Waveshare ESP32-S3-RS485-CAN**, prueba el **jumper de 120 Ω** puesto y quitado. Viene puesto de fábrica: hay quien lo tiene funcionando con él (a mí me funciona así) y quien lo tiene funcionando sin él.
 
 ---
 
@@ -111,7 +115,7 @@ flowchart LR
     a[A D+]
     b[B D-]
   end
-  subgraph M[Placa aerotermia]
+  subgraph M[Placa unidad exterior]
     h2[H2]
     h1[H1]
   end
@@ -126,7 +130,7 @@ flowchart LR
 
 ## Buenas prácticas de RS485
 
-- **Par trenzado** para A/B, cable corto.
+- **Par trenzado** para A/B, cable corto. Si el tramo es largo (yo tengo unos 12 m), usa cable **apantallado y trenzado**, por ejemplo un BUS/KNX de 2 hilos. Lo comprobé con el osciloscopio: con otro tipo de cable es probable que haya errores de lectura.
 - Si el bus es largo o va inestable, activa la **resistencia de terminación de 120 Ω** del módulo (suele ser un jumper) en el extremo del bus.
 - Compartir la **masa** entre ESP y máquina da estabilidad; si las tierras son distintas, valóralo con cuidado.
 
