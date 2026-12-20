@@ -15,6 +15,7 @@ Así queda el panel en Home Assistant (el YAML de las tarjetas está en la [guí
 ## ⚠️ Antes de meter mano
 
 - **Hay 230 V y hay propano.** Te vas a conectar al bus RS485 de una máquina enchufada a la red y con circuito de refrigerante R‑290 (propano, que es inflamable). Abrir el equipo puede **cargarte la garantía** y, si lo haces mal, es peligroso de verdad. Va bajo tu responsabilidad; si dudas, que lo vea un instalador.
+- **Conecta en la unidad exterior, la que lleva el compresor.** En el monobloc hay **dos placas con la misma regleta** (`GND · L_A · L_B · H1 · H2`): la del depósito o unidad interior y la de la **unidad exterior**, dentro de la máquina. El Modbus contesta en los **H1/H2 de la exterior**; en los de la interior no contestó nada en las pruebas de otros usuarios ([issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2)). Si el ESP arranca pero no llega ni un byte («Stop waiting for response» en el log), empieza por revisar esto.
 - **Primero lee, luego escribe.** Empieza leyendo registros y entendiendo qué es cada cosa. No toques consignas hasta tener el mapa Modbus claro.
 - **Esto no es oficial de Kosner.** Es un proyecto de aficionado, sin ninguna relación con el fabricante. "Kosner" y "AQUARIS" son de sus dueños.
 - **Sobre el manual.** Las tablas de registros y códigos salen de mis notas observando la máquina con el manual al lado; no hay páginas del manual copiadas aquí.
@@ -31,7 +32,7 @@ La tabla recoge los componentes del montaje con transceptor externo descrito en 
 |---|---|
 | Placa ESP32‑S3 | DevKitC‑1 o similar (en ESPHome: `board: esp32-s3-devkitc-1`) |
 | Módulo RS485 | TTL↔RS485 tipo MAX485, con pin de dirección DE/RE |
-| Cable de par trenzado | Para el bus A/B hasta la placa de control de la aerotermia |
+| Cable de par trenzado | Para el bus A/B hasta la placa de la unidad exterior de la aerotermia |
 | Fuente 5 V | O alimentación USB de la placa |
 
 El bus de esta máquina va en **Modbus RTU, dirección 251, 9600 8N2**. El detalle fino y las fotos, en la guía de conexiones.
@@ -55,7 +56,7 @@ Dos partes bien separadas: por un lado el cableado, por otro la configuración e
 
 ## En cuatro pasos (si ya te manejas)
 
-1. **Conecta** el ESP32↔RS485 a la placa de control (bornes H1/H2). → [guía](docs/01-conexiones-fisicas.md)
+1. **Conecta** el ESP32↔RS485 a los bornes **H1/H2 de la placa de la unidad exterior**, la del compresor, y no a los de la interior. → [guía](docs/01-conexiones-fisicas.md)
 2. `cp secrets.yaml.example secrets.yaml` y mete tu WiFi y tus claves (ese fichero está en `.gitignore`, no se sube).
 3. Flashea `esphome/aerotermia.yaml` con ESPHome. → [guía](docs/02-configuracion-esphome.md)
 4. Home Assistant descubre el dispositivo solo. Lo adoptas y aparecen todos los sensores y controles.
