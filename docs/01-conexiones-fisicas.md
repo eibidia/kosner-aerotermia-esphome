@@ -1,115 +1,141 @@
-# 1) Conexiones físicas — Aerotermia Kosner AQUARIS D HT R‑290
+# 1. Conexiones físicas
 
-> ⚠️ **Antes de nada, deja la máquina sin tensión.** Dentro hay 230 V y el equipo lleva refrigerante R‑290 (propano, inflamable). No abras la placa con el equipo enchufado. Si no te sientes seguro, que lo haga un instalador.
+Vas a llevar dos hilos desde una **Waveshare ESP32-S3-RS485-CAN** hasta la placa de la unidad exterior de la aerotermia. La Waveshare ya trae el ESP32-S3 y el RS485 aislado en la misma placa, así que entre ellos no hay nada que cablear.
 
-## Lo que vas a montar
+> [!WARNING]
+> Deja la máquina sin tensión antes de abrirla. Dentro hay tensión de red y refrigerante R-290 (propano, inflamable). Si no te sientes seguro, que lo haga un instalador.
 
-Una **Waveshare ESP32-S3-RS485-CAN** hace de pasarela: lleva el ESP32-S3 y un transceptor **RS485 aislado** en la misma placa, y se conecta al bus Modbus de la **placa de la unidad exterior** de la aerotermia. Entre el ESP y el RS485 no hay que cablear nada: solo **dos hilos al bus (A/B)** y la alimentación. Se conecta a tu WiFi y aparece en Home Assistant.
+> [!TIP]
+> Graba primero la Waveshare en la mesa, con la [guía 2](02-configuracion-esphome.md), y móntala después. Así no coinciden el USB-C y la fuente, y ya sabes que el firmware arranca.
 
-El bus de esta máquina va en **Modbus RTU, dirección de esclavo 251, 9600 baudios, 8 datos, sin paridad, 2 stop (8N2)**.
+## Lo que necesitas
 
-## Materiales
-
-- Una **Waveshare ESP32-S3-RS485-CAN** (en ESPHome: `board: esp32-s3-devkitc-1`, 16 MB de flash). [Documentación de Waveshare](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN)
-- **Alimentación**: por **USB-C** (5 V) o por su **borne de 7 a 36 V CC**. **Solo una de las dos a la vez**: Waveshare avisa de que usar las dos puede dañar el módulo.
-- **Par trenzado** para tirar el bus A/B hasta la placa de la unidad exterior.
+- Una Waveshare ESP32-S3-RS485-CAN ([documentación oficial](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN)).
+- Una fuente de 7 a 36 V CC o un cargador USB-C de 5 V.
+- Cable de par trenzado para llegar hasta la unidad exterior.
 - Un destornillador pequeño para los bornes.
-
----
-
-# Paso a paso
 
 ## Paso 1 · Conoce la placa
 
-La Waveshare lleva todo en **bornes de tornillo**. Lo que te interesa:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imgs/waveshare-oscuro.svg">
+    <img src="imgs/waveshare-claro.svg" width="880" alt="Frontal de la Waveshare ESP32-S3-RS485-CAN: arriba, el USB-C y los bornes GND y VCC de 7 a 36 V; en medio, los LED RS485 y PWR; abajo, los bornes B- y A+ del RS485. El conector auxiliar y los bornes CAN no se usan">
+  </picture>
+</p>
 
-- **Alimentación**: borne de 7 a 36 V CC (positivo y negativo), o USB-C de 5 V.
-- **RS485**: borne con **`A+`** y **`B−`**. Es el que va a la aerotermia.
-- **Jumper de 120 Ω**: activa la resistencia de terminación del RS485 (lo retomamos en el Paso 8).
-- **LED**: `PWR` en rojo. En el RS485, **verde cuando el ESP transmite y azul cuando recibe**.
-- También tiene un borne **CAN** (`H` / `L`): aquí no se usa.
+El LED `PWR` se enciende en rojo cuando hay corriente. El de `RS485` se pone verde cuando la placa envía y azul cuando recibe, y es la mejor pista para saber si la máquina contesta.
+
+La placa lleva además un jumper que pone o quita la resistencia de terminación de 120 Ω del RS485. De momento déjalo como venga.
 
 ## Paso 2 · Los pines ya vienen resueltos
 
-El ESP y el transceptor RS485 ya están unidos dentro de la placa, así que **no hay que cablear nada entre ellos**. El firmware de este repo usa los pines de la Waveshare:
+El firmware de este repositorio usa los pines de la Waveshare, así que no hay que tocar nada:
 
-| Función | ESP32-S3 |
+| Función | Pin del ESP32-S3 |
 |---|---|
-| TX (hacia el bus) | **GPIO17** |
-| RX (desde el bus) | **GPIO18** |
-| Control de dirección (enviar/recibir) | **GPIO21** |
-
-No tienes que tocar nada: el YAML del repo ya los trae.
+| TX, hacia el bus | `GPIO17` |
+| RX, desde el bus | `GPIO18` |
+| Cambio entre enviar y recibir | `GPIO21` |
 
 ## Paso 3 · Prepara el cable del bus
 
-Corta un tramo de **par trenzado** (los dos hilos de un par) para ir de la Waveshare hasta la placa. Cuanto más corto y limpio, mejor. Pela unos milímetros en cada punta.
+Usa los dos hilos de un mismo par trenzado y que el tramo sea lo más corto posible. Pela unos milímetros en cada punta.
+
+El mío mide unos 12 m. Es un cable BUS/KNX de dos hilos, trenzado y apantallado, y lo comprobé con el osciloscopio: con otro tipo de cable, a esa distancia, es probable que haya errores de lectura.
+
+Si tu cable lleva malla, la [norma de Modbus sobre línea serie](https://www.modbus.org/file/secure/modbusoverserial.pdf) pide conectarla a la tierra de protección en uno de los extremos.
 
 ## Paso 4 · Localiza los bornes en la placa de la unidad exterior
 
-**Con la máquina apagada y sin tensión**, abre la tapa de la **unidad exterior**, la que lleva el compresor, y busca el bloque de bornes de señal débil. Verás una regleta rotulada **`GND · L_A · L_B · H1 · H2`**.
+Con la máquina sin tensión, abre la tapa de la **unidad exterior**, la que lleva el compresor, y busca la regleta de señal rotulada `GND · L_A · L_B · H1 · H2`.
 
-> **Ojo: hay dos regletas iguales.** El monobloc tiene otra placa, en el depósito o unidad interior, con la misma regleta `GND · L_A · L_B · H1 · H2`. Ahí va el mando cableado y los `H1`/`H2` quedan libres, pero el Modbus **no contesta** (en las pruebas del [issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2) no llegaba ni un byte). El bus bueno es el de la placa de la unidad exterior.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imgs/dos-placas-oscuro.svg">
+    <img src="imgs/dos-placas-claro.svg" width="880" alt="Las dos regletas son iguales. En la de la unidad exterior, H1 y H2 contestan. En la del depósito o unidad interior, donde va el mando cableado, no contesta nada">
+  </picture>
+</p>
 
-- **`H1` y `H2`** → es el bus **Modbus** que vamos a usar. ✅
-- `L_A` / `L_B` → es para el **mando cableado**. **No los toques.**
+El depósito o unidad interior tiene otra placa con la misma regleta. Ahí va el mando cableado, y sus `H1` y `H2` no contestan al Modbus ([issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2)). El polímetro no sirve para distinguirlas: en reposo, las dos dan alrededor de 5 V entre `H2` y `H1`.
 
-![Bornes H1/H2 de la placa, con el par RS485 (naranja y azul) ya conectado](imgs/aerotermia-bornes-h1h2.jpeg)
+Esta es la de mi unidad exterior, con los dos hilos puestos:
+
+<p align="center">
+  <img src="imgs/foto-bornes.webp" width="880" alt="Regleta de la placa de la unidad exterior. El hilo naranja sale de H1 y va a B-; el azul sale de H2 y va a A+">
+  <br>
+  <sub><a href="imgs/aerotermia-bornes-h1h2.jpeg">Foto original, sin rótulos</a></sub>
+</p>
+
+- `H1` y `H2` son el bus Modbus. Ahí va la Waveshare.
+- `L_A` y `L_B` son del mando cableado. No los toques.
+
+Ese `H1`/`H2` es el bus con el que se ponen varias unidades exteriores en cascada. Por eso puedes controlar la máquina desde ahí sin quitar el mando cableado, que también va por RS485 pero con un protocolo propio.
 
 ## Paso 5 · Conecta A/B del módulo a H1/H2
 
-| Waveshare (borne RS485) | Borne de la aerotermia |
-|---|---|
-| `A+` (D+) | **H2** |
-| `B−` (D−) | **H1** |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imgs/cableado-oscuro.svg">
+    <img src="imgs/cableado-claro.svg" width="880" alt="Cableado completo: A+ a H2 y B- a H1 con un par trenzado, y la Waveshare alimentada por el borne de 7 a 36 V o por USB-C, nunca por los dos a la vez">
+  </picture>
+</p>
 
-Aprieta bien cada borne. En **mi** instalación funcionó con **H2 → A+ (D+)** y **H1 → B− (D−)**; el manual no lo deja claro. Si al final no comunica, comprueba primero que estás en la placa de la unidad exterior y después **invierte A/B** (ver Paso 8).
+| Waveshare | Aerotermia, unidad exterior |
+|---|---|
+| `A+` | `H2` |
+| `B-` | `H1` |
+
+Aprieta bien cada borne. Fíjate en el rótulo y no en el color del hilo: en mi cable, `H2` es el azul y `H1` el naranja.
+
+El manual no deja claro cuál es el positivo. Así me funciona a mí y así le funciona a otro usuario. Si al final no comunica, cruza los dos hilos.
 
 ## Paso 6 · Alimenta la Waveshare
 
-Alimenta la placa por **USB-C** (5 V) o por su **borne de 7 a 36 V**, pero **no por los dos a la vez**. Yo la tengo con una fuente de unos 12 V en carril DIN; por USB me daba problemas. Para el primer flasheo (guía 2) usa el USB-C y deja libre el borne de alimentación.
+Usa el borne de 7 a 36 V CC o el USB-C de 5 V, **nunca los dos a la vez**: Waveshare avisa de que se puede dañar la placa.
 
-Aún **no** enciendas la máquina; primero comprueba que el ESP arranca (LED `PWR` rojo) y coge WiFi (lo verás en ESPHome). Ya lo flashearemos en la [siguiente guía](02-configuracion-esphome.md).
+<p align="center">
+  <img src="imgs/foto-cuadro.webp" width="880" alt="Carril DIN con la fuente de alimentación y dos Waveshare ESP32-S3-RS485-CAN, una para la aerotermia y otra para el fancoil">
+  <br>
+  <sub>Mi cuadro: la fuente y las dos Waveshare. Una es la de la aerotermia y la otra, la del <a href="https://github.com/eibidia/kosner-fancoil-esphome">fancoil</a>.</sub>
+</p>
+
+Yo uso una fuente de carril DIN de unos 12 V, porque por USB me daba problemas.
+
+No la alimentes desde los 5 V de la placa de la aerotermia: no funciona bien. Si no tienes un enchufe cerca, pon un transformador pequeño de 230 V CA a 5 V CC.
+
+Antes de encender la máquina, comprueba que el LED `PWR` está rojo y que la placa sale conectada en ESPHome. Solo funciona con Wi-Fi de 2,4 GHz, así que mira que llegue la señal hasta donde la has montado.
 
 ## Paso 7 · Enciende la máquina y comprueba
 
-Vuelve a dar tensión a la aerotermia. Con el firmware ya cargado (guía 2), en los **logs del dispositivo** en ESPHome deberías ver lecturas cambiando (temperaturas, presiones…). Si es así, **enhorabuena**: el bus comunica.
+Vuelve a dar corriente a la aerotermia y abre el log de la placa en ESPHome. Pregunta cada 30 segundos, así que en menos de un minuto deberías ver temperaturas y presiones. Si salen, el bus funciona y puedes cerrar la tapa.
 
-## Paso 8 · Si no comunica (lo normal la primera vez)
+## Paso 8 · Si no comunica
 
-Ve probando en este orden:
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imgs/leds-oscuro.svg">
+    <img src="imgs/leds-claro.svg" width="880" alt="Ningún LED: sin corriente. PWR rojo y RS485 apagado: la placa no pregunta. RS485 verde y nunca azul: nadie contesta. RS485 verde y azul: hay conversación">
+  </picture>
+</p>
 
-1. **Comprueba que estás en la placa de la unidad exterior**, la del compresor. La regleta de la unidad interior es idéntica y no contesta (ver el aviso del Paso 4).
-2. **Invierte A/B**: cambia el hilo de `H1` por el de `H2`. Es el error número uno una vez que estás en la placa buena.
-3. Mira los **LED del RS485**: el verde se enciende cuando el ESP transmite y el azul cuando recibe. Si solo ves verde y nunca azul, no hay respuesta del bus: repasa los puntos 1 y 2.
-4. Comprueba en el firmware la **dirección de esclavo 251**, la velocidad **9600 8N2** y los pines (**TX GPIO17**, **RX GPIO18**, `flow_control_pin: GPIO21`). El YAML del repo ya los trae.
-5. Asegúrate de que la placa está **alimentada** (LED `PWR` rojo) por **una sola vía**, USB-C o borne, no las dos.
-6. Prueba el **jumper de 120 Ω** puesto y quitado. Waveshare indica que viene sin puente, pero algunas placas llegan con él puesto de fábrica: hay quien lo tiene funcionando con él (a mí me funciona así) y quien lo tiene funcionando sin él.
+Prueba en este orden, con la máquina sin tensión cada vez que toques un hilo:
 
----
+1. Comprueba que estás en la placa de la **unidad exterior**. La regleta de la interior es idéntica y no contesta (paso 4).
+2. Cruza los hilos de `H1` y `H2`.
+3. Cambia el jumper de 120 Ω. Waveshare dice que viene quitado, pero algunas placas llegan con él puesto. A mí me funciona puesto y a otro usuario, quitado.
+4. Mira que la Waveshare se alimente por una sola vía y que el LED `PWR` esté rojo.
+5. Si has cambiado el firmware, vuelve a los valores del repositorio: dirección 251, 9600 8N2, TX en `GPIO17`, RX en `GPIO18` y `flow_control_pin: GPIO21`.
 
-## Diagrama de conexión (resumen)
+Cuando nadie contesta, el log de ESPHome lo dice así:
 
-```mermaid
-flowchart LR
-  subgraph W[Waveshare ESP32-S3-RS485-CAN]
-    a[RS485 A+ D+]
-    b[RS485 B- D-]
-  end
-  subgraph M[Placa unidad exterior]
-    h2[H2]
-    h1[H1]
-  end
-  a --- h2
-  b --- h1
+```text
+[W][modbus:099]: Stop waiting for response from 251 2020936us after last send
+[W][modbus_controller:276]: Modbus device=251 set offline
 ```
 
-## Buenas prácticas de RS485
-
-- **Par trenzado** para A/B, cable corto. Si el tramo es largo (yo tengo unos 12 m), usa cable **apantallado y trenzado**, por ejemplo un BUS/KNX de 2 hilos. Lo comprobé con el osciloscopio: con otro tipo de cable es probable que haya errores de lectura.
-- La **resistencia de terminación de 120 Ω** de la Waveshare se activa con un jumper. Si el bus es largo o va inestable, pruébala puesta; si no comunica, pruébala también quitada (ver Paso 8).
-- El RS485 de la Waveshare va **aislado**: en la foto del Paso 4 solo hay dos hilos, A y B, sin hilo de masa.
+Si sigue igual, [abre un issue](https://github.com/eibidia/kosner-aerotermia-esphome/issues/new/choose) y cuéntame tu modelo, en qué placa estás y qué sale en el log.
 
 ---
 
-➡️ Siguiente: [2) Configuración en ESPHome y Home Assistant](02-configuracion-esphome.md)
+Siguiente: [2. Grabar la Waveshare y añadirla a Home Assistant](02-configuracion-esphome.md)

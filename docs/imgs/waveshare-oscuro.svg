@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="Frontal de la Waveshare ESP32-S3-RS485-CAN con lo que se usa: USB-C, bornes GND y VCC, LED PWR, LED RS485 y bornes B- y A+. El conector auxiliar y los bornes CAN no se usan">
+<g transform="translate(370 20) scale(0.3954)">
+<rect x="3" y="3" width="652" height="1309" rx="46" fill="#E9E6DD" stroke="#E9E6DD" stroke-width="6"/>
+<rect x="66" y="60" width="526" height="1190" rx="10" fill="#17191B"/>
+<g>
+<rect x="104" y="82" width="180" height="92" rx="14" fill="#447F17"/>
+<rect x="128" y="106" width="132" height="44" rx="22" fill="none" stroke="#ECECEC" stroke-width="9"/>
+<path d="M152 128h84" fill="none" stroke="#ECECEC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+<path d="M374 182v24h121v-24" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="374" cy="130" r="53" fill="#447F17"/>
+<circle cx="495" cy="130" r="53" fill="#447F17"/>
+<text x="374" y="144" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="-.3" fill="#ECECEC">GND</text>
+<text x="495" y="144" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="-.3" fill="#ECECEC">VCC</text>
+<text x="434" y="266" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="-.3" fill="#ECECEC" textLength="212" lengthAdjust="spacingAndGlyphs">DC 7~36V</text>
+</g>
+<g opacity=".38">
+<text x="108" y="212" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">GND</text>
+<text x="108" y="239" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">3V3</text>
+<text x="108" y="266" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">IO2</text>
+<text x="108" y="293" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">IO1</text>
+<rect x="184" y="196" width="54" height="16" fill="none" stroke="#ECECEC" stroke-width="3"/>
+<rect x="184" y="223" width="54" height="16" fill="#E0342B"/>
+<rect x="184" y="250" width="54" height="16" fill="#EE7A33"/>
+<rect x="184" y="277" width="54" height="16" fill="#F2CE2E"/>
+<rect x="236" y="184" width="30" height="120" rx="3" fill="#ECECEC"/>
+<rect x="262" y="204" width="20" height="80" rx="3" fill="#ECECEC"/>
+</g>
+<g opacity=".38">
+<circle cx="150" cy="364" r="42" fill="#3A3F45" stroke="#6A7077" stroke-width="3.78"/>
+<text x="150" y="452" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-.3" fill="#ECECEC">CAN</text>
+</g>
+<g>
+<circle cx="318" cy="364" r="59.64" fill="#35C759" opacity=".28"/><circle cx="318" cy="364" r="42" fill="#35C759"/><circle cx="306.24" cy="352.24" r="12.6" fill="#FFFFFF" opacity=".75"/>
+<text x="318" y="452" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-.3" fill="#ECECEC">RS485</text>
+</g>
+<g>
+<circle cx="487" cy="364" r="59.64" fill="#FF3B30" opacity=".28"/><circle cx="487" cy="364" r="42" fill="#FF3B30"/><circle cx="475.24" cy="352.24" r="12.6" fill="#FFFFFF" opacity=".75"/>
+<text x="487" y="452" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-.3" fill="#ECECEC">PWR</text>
+</g>
+<text transform="translate(206 498) rotate(90)" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="48" font-weight="500" textLength="500" lengthAdjust="spacingAndGlyphs" fill="#ECECEC">ESP32-S3-RS485-CAN</text>
+<text transform="translate(424 512) rotate(90)" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="62" font-weight="700" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#ECECEC">WAVESHARE</text>
+<path d="M322 506V992" fill="none" stroke="#6DB52D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 506V992" fill="none" stroke="#6DB52D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 494L298 540H326z" fill="#6DB52D"/>
+<path d="M339 1006L367 960H339z" fill="#6DB52D"/>
+<g opacity=".38">
+<path d="M138 1140v-28h124v28" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="138" cy="1180" r="54" fill="#447F17"/>
+<circle cx="262" cy="1180" r="54" fill="#447F17"/>
+<text x="200" y="1092" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="49" font-weight="500" letter-spacing="-.3" fill="#ECECEC">CAN</text>
+<text x="138" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">L</text>
+<text x="262" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">H</text>
+</g>
+<g>
+<path d="M381 1140v-28h126v28" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="381" cy="1180" r="54" fill="#447F17"/>
+<circle cx="507" cy="1180" r="54" fill="#447F17"/>
+<text x="444" y="1092" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="49" font-weight="500" letter-spacing="-.3" fill="#ECECEC">RS485</text>
+<text x="381" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">B-</text>
+<text x="507" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">A+</text>
+</g>
+</g>
+<defs><clipPath id="e"><path d="M396.1 43.73h208v470.57h-208z"/></clipPath><clipPath id="c"><path clip-rule="evenodd" d="M370 20h260.2v520h-260.2zM396.1 43.73h208v470.57h-208z"/></clipPath><clipPath id="f"><path clip-rule="evenodd" d="M0 0H1000V560H0zM370 20h260.2v520h-260.2z"/></clipPath></defs>
+<text x="318" y="46" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#F2F2F2">USB-C</text>
+<text x="318" y="67" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Para grabarla la primera vez.</text>
+<text x="318" y="87" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">También la alimenta, con 5 V</text>
+<g clip-path="url(#e)"><path d="M326 48H352L411.13 70.62" fill="none" stroke="#ECECEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="411.13" cy="70.62" r="4.2" fill="#ECECEC"/></g>
+<g clip-path="url(#c)"><path d="M326 48H352L411.13 70.62" fill="none" stroke="#17191B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="411.13" cy="70.62" r="4.2" fill="#17191B"/></g>
+<g clip-path="url(#f)"><path d="M326 48H352L411.13 70.62" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="411.13" cy="70.62" r="4.2" fill="#F2F2F2"/></g>
+<text x="318" y="148" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="500" fill="#9A9A9A">Conector auxiliar</text>
+<text x="318" y="169" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">No se usa</text>
+<g clip-path="url(#e)"><path d="M326 150H352L408.75 114.9" fill="none" stroke="#8B9197" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408.75" cy="114.9" r="4.2" fill="#8B9197"/></g>
+<g clip-path="url(#c)"><path d="M326 150H352L408.75 114.9" fill="none" stroke="#77736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408.75" cy="114.9" r="4.2" fill="#77736A"/></g>
+<g clip-path="url(#f)"><path d="M326 150H352L408.75 114.9" fill="none" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="408.75" cy="114.9" r="4.2" fill="#9A9A9A"/></g>
+<text x="318" y="224" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="500" fill="#9A9A9A">LED de CAN</text>
+<text x="318" y="245" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">No se usa</text>
+<g clip-path="url(#e)"><path d="M326 226H352L412.71 163.94" fill="none" stroke="#8B9197" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="412.71" cy="163.94" r="4.2" fill="#8B9197"/></g>
+<g clip-path="url(#c)"><path d="M326 226H352L412.71 163.94" fill="none" stroke="#77736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="412.71" cy="163.94" r="4.2" fill="#77736A"/></g>
+<g clip-path="url(#f)"><path d="M326 226H352L412.71 163.94" fill="none" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="412.71" cy="163.94" r="4.2" fill="#9A9A9A"/></g>
+<text x="318" y="468" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="500" fill="#9A9A9A">Bornes L y H</text>
+<text x="318" y="489" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Son del bus CAN. No se usan</text>
+<g clip-path="url(#e)"><path d="M326 470H352L403.22 486.62" fill="none" stroke="#8B9197" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="403.22" cy="486.62" r="4.2" fill="#8B9197"/></g>
+<g clip-path="url(#c)"><path d="M326 470H352L403.22 486.62" fill="none" stroke="#77736A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="403.22" cy="486.62" r="4.2" fill="#77736A"/></g>
+<g clip-path="url(#f)"><path d="M326 470H352L403.22 486.62" fill="none" stroke="#9A9A9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="403.22" cy="486.62" r="4.2" fill="#9A9A9A"/></g>
+<text x="682" y="46" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#F2F2F2">GND y VCC</text>
+<text x="682" y="67" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Alimentación de 7 a 36 V CC</text>
+<text x="682" y="87" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">con una fuente aparte</text>
+<g clip-path="url(#e)"><path d="M674 48H648.2L586.7 71.41" fill="none" stroke="#ECECEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="586.7" cy="71.41" r="4.2" fill="#ECECEC"/></g>
+<g clip-path="url(#c)"><path d="M674 48H648.2L586.7 71.41" fill="none" stroke="#17191B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="586.7" cy="71.41" r="4.2" fill="#17191B"/></g>
+<g clip-path="url(#f)"><path d="M674 48H648.2L586.7 71.41" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="586.7" cy="71.41" r="4.2" fill="#F2F2F2"/></g>
+<text x="682" y="148" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#F2F2F2">LED PWR</text>
+<text x="682" y="169" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Rojo fijo: tiene corriente</text>
+<g clip-path="url(#e)"><path d="M674 150H648.2L579.19 163.94" fill="none" stroke="#ECECEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="579.19" cy="163.94" r="4.2" fill="#ECECEC"/></g>
+<g clip-path="url(#c)"><path d="M674 150H648.2L579.19 163.94" fill="none" stroke="#17191B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="579.19" cy="163.94" r="4.2" fill="#17191B"/></g>
+<g clip-path="url(#f)"><path d="M674 150H648.2L579.19 163.94" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="579.19" cy="163.94" r="4.2" fill="#F2F2F2"/></g>
+<text x="682" y="244" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#F2F2F2">LED RS485</text>
+<text x="682" y="265" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Verde: la placa pregunta.</text>
+<text x="682" y="285" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Azul: la máquina contesta</text>
+<g clip-path="url(#e)"><path d="M495.75 203.48V208.23H648.2L670.2 246H674" fill="none" stroke="#ECECEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g clip-path="url(#c)"><path d="M495.75 203.48V208.23H648.2L670.2 246H674" fill="none" stroke="#17191B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g clip-path="url(#f)"><path d="M495.75 203.48V208.23H648.2L670.2 246H674" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="682" y="450" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#F2F2F2">Bornes B- y A+</text>
+<text x="682" y="471" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Los dos hilos del bus:</text>
+<text x="682" y="491" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">B- a H1 y A+ a H2</text>
+<g clip-path="url(#e)"><path d="M674 452H648.2L591.84 486.62" fill="none" stroke="#ECECEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="591.84" cy="486.62" r="4.2" fill="#ECECEC"/></g>
+<g clip-path="url(#c)"><path d="M674 452H648.2L591.84 486.62" fill="none" stroke="#17191B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="591.84" cy="486.62" r="4.2" fill="#17191B"/></g>
+<g clip-path="url(#f)"><path d="M674 452H648.2L591.84 486.62" fill="none" stroke="#F2F2F2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="591.84" cy="486.62" r="4.2" fill="#F2F2F2"/></g>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 656" role="img" aria-label="Cableado: el borne A+ de la Waveshare va a H2 y el B- va a H1, en la regleta de la unidad exterior, con un par trenzado. La placa se alimenta por el borne de 7 a 36 voltios con una fuente de carril DIN, o por USB-C, nunca por los dos a la vez">
+<rect x="790" y="34" width="150" height="108" rx="9" fill="#141414"/>
+<rect x="804" y="48" width="122" height="34" rx="4" fill="#FFFFFF"/>
+<text x="865" y="71" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#141414">12 V CC</text>
+<text x="865" y="110" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="500" fill="#FFFFFF">230 V CA</text>
+<path d="M850 122h30" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M718.1 120.96V86H790" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M679.45 120.96V62H790" fill="none" stroke="#5F5F5F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M621.96 62H470" fill="none" stroke="#5F5F5F" stroke-width="5" stroke-dasharray="9 8"/>
+<rect x="604.96" y="44" width="34" height="30" rx="5" fill="#FFFFFF" stroke="#5F5F5F" stroke-width="3"/>
+<rect x="612.96" y="74" width="18" height="13" rx="2" fill="#FFFFFF" stroke="#5F5F5F" stroke-width="3"/>
+<g transform="translate(560 120) scale(0.3194)">
+<rect x="3" y="3" width="652" height="1309" rx="46" fill="#F3F1EA" stroke="#BDB9AE" stroke-width="6"/>
+<rect x="66" y="60" width="526" height="1190" rx="10" fill="#17191B"/>
+<g>
+<rect x="104" y="82" width="180" height="92" rx="14" fill="#447F17"/>
+<rect x="128" y="106" width="132" height="44" rx="22" fill="none" stroke="#ECECEC" stroke-width="9"/>
+<path d="M152 128h84" fill="none" stroke="#ECECEC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+<path d="M374 182v24h121v-24" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="374" cy="130" r="53" fill="#447F17"/>
+<circle cx="495" cy="130" r="53" fill="#447F17"/>
+<text x="374" y="144" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="-.3" fill="#ECECEC">GND</text>
+<text x="495" y="144" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="39" font-weight="700" letter-spacing="-.3" fill="#ECECEC">VCC</text>
+<text x="434" y="266" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="47" font-weight="500" letter-spacing="-.3" fill="#ECECEC" textLength="212" lengthAdjust="spacingAndGlyphs">DC 7~36V</text>
+</g>
+<g opacity=".38">
+<text x="108" y="212" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">GND</text>
+<text x="108" y="239" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">3V3</text>
+<text x="108" y="266" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">IO2</text>
+<text x="108" y="293" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="25" font-weight="500" letter-spacing="-.3" fill="#ECECEC">IO1</text>
+<rect x="184" y="196" width="54" height="16" fill="none" stroke="#ECECEC" stroke-width="3"/>
+<rect x="184" y="223" width="54" height="16" fill="#E0342B"/>
+<rect x="184" y="250" width="54" height="16" fill="#EE7A33"/>
+<rect x="184" y="277" width="54" height="16" fill="#F2CE2E"/>
+<rect x="236" y="184" width="30" height="120" rx="3" fill="#ECECEC"/>
+<rect x="262" y="204" width="20" height="80" rx="3" fill="#ECECEC"/>
+</g>
+<g opacity=".38">
+<circle cx="150" cy="364" r="42" fill="#3A3F45" stroke="#6A7077" stroke-width="3.78"/>
+<text x="150" y="452" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-.3" fill="#ECECEC">CAN</text>
+</g>
+<g>
+<circle cx="318" cy="364" r="59.64" fill="#3D9BFF" opacity=".28"/><circle cx="318" cy="364" r="42" fill="#3D9BFF"/><circle cx="306.24" cy="352.24" r="12.6" fill="#FFFFFF" opacity=".75"/>
+<text x="318" y="452" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-.3" fill="#ECECEC">RS485</text>
+</g>
+<g>
+<circle cx="487" cy="364" r="59.64" fill="#FF3B30" opacity=".28"/><circle cx="487" cy="364" r="42" fill="#FF3B30"/><circle cx="475.24" cy="352.24" r="12.6" fill="#FFFFFF" opacity=".75"/>
+<text x="487" y="452" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="37" font-weight="600" letter-spacing="-.3" fill="#ECECEC">PWR</text>
+</g>
+<text transform="translate(206 498) rotate(90)" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="48" font-weight="500" textLength="500" lengthAdjust="spacingAndGlyphs" fill="#ECECEC">ESP32-S3-RS485-CAN</text>
+<text transform="translate(424 512) rotate(90)" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="62" font-weight="700" textLength="470" lengthAdjust="spacingAndGlyphs" fill="#ECECEC">WAVESHARE</text>
+<path d="M322 506V992" fill="none" stroke="#6DB52D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 506V992" fill="none" stroke="#6DB52D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 494L298 540H326z" fill="#6DB52D"/>
+<path d="M339 1006L367 960H339z" fill="#6DB52D"/>
+<g opacity=".38">
+<path d="M138 1140v-28h124v28" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="138" cy="1180" r="54" fill="#447F17"/>
+<circle cx="262" cy="1180" r="54" fill="#447F17"/>
+<text x="200" y="1092" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="49" font-weight="500" letter-spacing="-.3" fill="#ECECEC">CAN</text>
+<text x="138" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">L</text>
+<text x="262" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">H</text>
+</g>
+<g>
+<path d="M381 1140v-28h126v28" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="381" cy="1180" r="54" fill="#447F17"/>
+<circle cx="507" cy="1180" r="54" fill="#447F17"/>
+<text x="444" y="1092" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="49" font-weight="500" letter-spacing="-.3" fill="#ECECEC">RS485</text>
+<text x="381" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">B-</text>
+<text x="507" y="1196" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="46" font-weight="700" letter-spacing="-.3" fill="#ECECEC">A+</text>
+</g>
+</g>
+<rect x="43" y="383" width="330" height="162" rx="9" fill="#24282D" stroke="#24282D" stroke-width="2"/>
+<rect x="55" y="395" width="72" height="66" rx="5" fill="#30353B"/>
+<circle cx="91" cy="417" r="14.5" fill="#7D838A"/>
+<path d="M84 417h14M91 410v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="55" y="467" width="72" height="66" rx="5" fill="#30353B"/>
+<circle cx="91" cy="489" r="14.5" fill="#7D838A"/>
+<path d="M84 489h14M91 482v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="525" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="500" fill="#C3C8CD">GND</text>
+<rect x="133" y="395" width="72" height="66" rx="5" fill="#30353B"/>
+<circle cx="169" cy="417" r="14.5" fill="#7D838A"/>
+<path d="M162 417h14M169 410v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="169" y="453" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="500" fill="#C3C8CD">L_A</text>
+<rect x="133" y="467" width="72" height="66" rx="5" fill="#30353B"/>
+<circle cx="169" cy="489" r="14.5" fill="#7D838A"/>
+<path d="M162 489h14M169 482v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="169" y="525" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="500" fill="#C3C8CD">I_A</text>
+<rect x="211" y="395" width="72" height="66" rx="5" fill="#30353B"/>
+<circle cx="247" cy="417" r="14.5" fill="#7D838A"/>
+<path d="M240 417h14M247 410v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="247" y="453" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="500" fill="#C3C8CD">L_B</text>
+<rect x="211" y="467" width="72" height="66" rx="5" fill="#30353B"/>
+<circle cx="247" cy="489" r="14.5" fill="#7D838A"/>
+<path d="M240 489h14M247 482v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="247" y="525" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="500" fill="#C3C8CD">I_B</text>
+<rect x="289" y="395" width="72" height="66" rx="5" fill="#30353B" stroke="#C2500C" stroke-width="3.5"/>
+<circle cx="325" cy="417" r="14.5" fill="#C9CDD2"/>
+<path d="M318 417h14M325 410v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325" y="453" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">H1</text>
+<rect x="289" y="467" width="72" height="66" rx="5" fill="#30353B" stroke="#1668C7" stroke-width="3.5"/>
+<circle cx="325" cy="489" r="14.5" fill="#C9CDD2"/>
+<path d="M318 489h14M325 482v14" fill="none" stroke="#4B5157" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="325" y="525" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">H2</text>
+<path d="M325 417h62c26 0 26 26 26 52V568c0 12 6 20 18 20" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M325 489h40c20 0 22 20 22 40V580c0 14 8 22 22 22h22" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="325" cy="417" r="8" fill="#C2500C"/>
+<circle cx="325" cy="489" r="8" fill="#1668C7"/>
+<path d="M431 602C449.06 602 449.06 588 467.11 588" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M431 588C449.06 588 449.06 602 467.11 602" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M467.11 602C485.17 602 485.17 588 503.23 588" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M467.11 588C485.17 588 485.17 602 503.23 602" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M503.23 602C521.29 602 521.29 588 539.34 588" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M503.23 588C521.29 588 521.29 602 539.34 602" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.34 602C557.4 602 557.4 588 575.46 588" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M539.34 588C557.4 588 557.4 602 575.46 602" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M575.46 602C593.52 602 593.52 588 611.57 588" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M575.46 588C593.52 588 593.52 602 611.57 602" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M611.57 602C629.63 602 629.63 588 647.69 588" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M611.57 588C629.63 588 629.63 602 647.69 602" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M647.69 588h16c12 0 18 -8 18 -20V539.04" fill="none" stroke="#C2500C" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M647.69 602h56.24c12 0 18 -8 18 -20V539.04" fill="none" stroke="#1668C7" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="43" y="300" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#141414">Unidad exterior</text>
+<text x="43" y="326" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">la regleta de la placa del compresor,</text>
+<text x="43" y="347" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">con la máquina sin tensión</text>
+<text x="536" y="636" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">Par trenzado. En un tramo largo, también apantallado</text>
+<text x="774" y="55" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#5F5F5F">-</text>
+<text x="774" y="108" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#141414">+</text>
+<text x="790" y="172" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#141414">Fuente de carril DIN</text>
+<text x="790" y="193" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">de 7 a 36 V CC, a los</text>
+<text x="790" y="214" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">bornes GND y VCC</text>
+<text x="452" y="56" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#141414">USB-C, 5 V</text>
+<text x="452" y="77" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">para grabar el firmware</text>
+<text x="452" y="98" text-anchor="end" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">la primera vez</text>
+<rect x="43" y="132" width="410" height="58" rx="10" fill="none" stroke="#141414" stroke-width="2"/>
+<text x="62" y="157" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="700" fill="#141414">USB-C o borne: una sola a la vez</text>
+<text x="62" y="178" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">Con las dos puedes dañar la placa</text>
+<circle cx="809.93" cy="452" r="8" fill="#1668C7"/>
+<text x="827.93" y="457" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#141414">A+ con H2</text>
+<circle cx="809.93" cy="484" r="8" fill="#C2500C"/>
+<text x="827.93" y="489" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="17" font-weight="700" fill="#141414">B- con H1</text>
+<text x="801.93" y="515" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">Mira el rótulo del borne,</text>
+<text x="801.93" y="536" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">no el color del hilo</text>
+</svg>

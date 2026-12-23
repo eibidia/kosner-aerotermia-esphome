@@ -1,0 +1,45 @@
+name: Cómo va en mi máquina
+description: Cuenta si te funciona, para ampliar la lista de máquinas probadas
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Esta página es pública.** No pongas contraseñas, IP ni el número de serie de la máquina, tampoco en las fotos.
+  - type: input
+    id: maquina
+    attributes:
+      label: Tu máquina
+      description: Modelo, potencia y qué depósito o unidad interior lleva.
+      placeholder: AQUARIS D HT R-290 Monobloc de 12 kW con Konnect 170/50
+    validations:
+      required: true
+  - type: dropdown
+    id: lecturas
+    attributes:
+      label: ¿Llegan las lecturas?
+      options:
+        - Todas
+        - Algunas
+        - Ninguna
+    validations:
+      required: true
+  - type: dropdown
+    id: mandos
+    attributes:
+      label: ¿Funcionan los mandos?
+      options:
+        - "Sí"
+        - Algunos
+        - "No"
+        - No los he probado
+    validations:
+      required: true
+  - type: textarea
+    id: montaje
+    attributes:
+      label: Tu montaje
+      description: Largo y tipo de cable, jumper de 120 Ω puesto o quitado y cómo alimentas la Waveshare.
+  - type: textarea
+    id: notas
+    attributes:
+      label: Algo más que ayude a otros

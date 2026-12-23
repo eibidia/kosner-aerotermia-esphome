@@ -1,0 +1,59 @@
+name: Algo no funciona
+description: No llegan lecturas, una entidad da un valor raro o un mando no hace nada
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Esta página es pública.** No pegues tu `secrets.yaml`, contraseñas, IP ni el número de serie de la máquina, tampoco en las fotos.
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasa?
+      description: Y qué esperabas, si no es evidente.
+    validations:
+      required: true
+  - type: input
+    id: maquina
+    attributes:
+      label: Tu máquina
+      description: Modelo, potencia y qué depósito o unidad interior lleva.
+      placeholder: AQUARIS D HT R-290 Monobloc de 12 kW con Konnect 170/50
+    validations:
+      required: true
+  - type: dropdown
+    id: placa
+    attributes:
+      label: ¿En qué placa has conectado H1 y H2?
+      options:
+        - En la de la unidad exterior, la del compresor
+        - En la del depósito o unidad interior
+        - No estoy seguro
+    validations:
+      required: true
+  - type: dropdown
+    id: leds
+    attributes:
+      label: ¿Qué hace el LED RS485 de la Waveshare?
+      options:
+        - Verde y azul
+        - Solo verde
+        - Apagado
+        - No lo he mirado
+    validations:
+      required: true
+  - type: dropdown
+    id: hardware
+    attributes:
+      label: ¿Usas la Waveshare ESP32-S3-RS485-CAN?
+      options:
+        - "Sí"
+        - "No, otra placa (dime cuál arriba)"
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log de ESPHome
+      description: Unas veinte líneas bastan. Repásalas antes de pegarlas, porque pueden llevar el nombre de tu Wi-Fi o tu IP.
+      render: text

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 246" role="img" aria-label="Cómo funciona: la placa de la unidad exterior habla Modbus RTU por dos hilos RS485 con la Waveshare ESP32-S3-RS485-CAN, y la Waveshare habla por Wi-Fi con Home Assistant">
+<rect x="118" y="133" width="21" height="9.36" rx="2" fill="#5F5F5F"/>
+<rect x="211" y="133" width="21" height="9.36" rx="2" fill="#5F5F5F"/>
+<rect x="100" y="30" width="150" height="104" rx="8.32" fill="#141414"/>
+<circle cx="154" cy="82" r="38.48" fill="#FFFFFF"/>
+<path transform="rotate(20 154 82)" d="M154 82C137.84 68.53 142.46 46.6 161.7 48.91C167.08 62.76 160.16 74.3 154 82z" fill="#5F5F5F"/>
+<path transform="rotate(110 154 82)" d="M154 82C137.84 68.53 142.46 46.6 161.7 48.91C167.08 62.76 160.16 74.3 154 82z" fill="#5F5F5F"/>
+<path transform="rotate(200 154 82)" d="M154 82C137.84 68.53 142.46 46.6 161.7 48.91C167.08 62.76 160.16 74.3 154 82z" fill="#5F5F5F"/>
+<path transform="rotate(290 154 82)" d="M154 82C137.84 68.53 142.46 46.6 161.7 48.91C167.08 62.76 160.16 74.3 154 82z" fill="#5F5F5F"/>
+<circle cx="154" cy="82" r="5.77" fill="#141414"/>
+<rect x="211" y="50.8" width="27" height="4.68" rx="2.08" fill="#FFFFFF" opacity=".8"/>
+<rect x="211" y="63.28" width="27" height="4.68" rx="2.08" fill="#FFFFFF" opacity=".8"/>
+<rect x="211" y="75.76" width="27" height="4.68" rx="2.08" fill="#FFFFFF" opacity=".8"/>
+<rect x="211" y="88.24" width="27" height="4.68" rx="2.08" fill="#FFFFFF" opacity=".8"/>
+<rect x="211" y="100.72" width="27" height="4.68" rx="2.08" fill="#FFFFFF" opacity=".8"/>
+<rect x="211" y="113.2" width="27" height="4.68" rx="2.08" fill="#FFFFFF" opacity=".8"/>
+<path d="M280 91C292 91 292 77 304 77" fill="none" stroke="#1668C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M280 77C292 77 292 91 304 91" fill="none" stroke="#C2500C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304 91C316 91 316 77 328 77" fill="none" stroke="#C2500C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M304 77C316 77 316 91 328 91" fill="none" stroke="#1668C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 91C340 91 340 77 352 77" fill="none" stroke="#1668C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328 77C340 77 340 91 352 91" fill="none" stroke="#C2500C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 91C364 91 364 77 376 77" fill="none" stroke="#C2500C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M352 77C364 77 364 91 376 91" fill="none" stroke="#1668C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M376 91C388 91 388 77 400 77" fill="none" stroke="#1668C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M376 77C388 77 388 91 400 91" fill="none" stroke="#C2500C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 91C412 91 412 77 424 77" fill="none" stroke="#C2500C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M400 77C412 77 412 91 424 91" fill="none" stroke="#1668C7" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M274 77.44L262 84L274 90.56z" fill="#141414"/>
+<path d="M430 77.44L442 84L430 90.56z" fill="#141414"/>
+<text x="352" y="58" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="500" fill="#141414">RS485, dos hilos</text>
+<text x="352" y="121" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">Modbus RTU</text>
+<g transform="translate(466 14) scale(0.1034)">
+<rect x="3" y="3" width="652" height="1309" rx="46" fill="#F3F1EA" stroke="#BDB9AE" stroke-width="6"/>
+<rect x="66" y="60" width="526" height="1190" rx="10" fill="#17191B"/>
+<g>
+<rect x="104" y="82" width="180" height="92" rx="14" fill="#447F17"/>
+<rect x="128" y="106" width="132" height="44" rx="22" fill="none" stroke="#ECECEC" stroke-width="9"/>
+<path d="M152 128h84" fill="none" stroke="#ECECEC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+<path d="M374 182v24h121v-24" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="374" cy="130" r="53" fill="#447F17"/>
+<circle cx="495" cy="130" r="53" fill="#447F17"/>
+</g>
+<g>
+<rect x="184" y="196" width="54" height="16" fill="none" stroke="#ECECEC" stroke-width="3"/>
+<rect x="184" y="223" width="54" height="16" fill="#E0342B"/>
+<rect x="184" y="250" width="54" height="16" fill="#EE7A33"/>
+<rect x="184" y="277" width="54" height="16" fill="#F2CE2E"/>
+<rect x="236" y="184" width="30" height="120" rx="3" fill="#ECECEC"/>
+<rect x="262" y="204" width="20" height="80" rx="3" fill="#ECECEC"/>
+</g>
+<g>
+<circle cx="150" cy="364" r="42" fill="#3A3F45" stroke="#6A7077" stroke-width="3.78"/>
+</g>
+<g>
+<circle cx="318" cy="364" r="59.64" fill="#35C759" opacity=".28"/><circle cx="318" cy="364" r="42" fill="#35C759"/><circle cx="306.24" cy="352.24" r="12.6" fill="#FFFFFF" opacity=".75"/>
+</g>
+<g>
+<circle cx="487" cy="364" r="59.64" fill="#FF3B30" opacity=".28"/><circle cx="487" cy="364" r="42" fill="#FF3B30"/><circle cx="475.24" cy="352.24" r="12.6" fill="#FFFFFF" opacity=".75"/>
+</g>
+<rect x="214" y="500" width="14" height="490" rx="7" fill="#5B6168"/>
+<rect x="440" y="520" width="18" height="440" rx="9" fill="#8B9197"/>
+<path d="M322 506V992" fill="none" stroke="#6DB52D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M343 506V992" fill="none" stroke="#6DB52D" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M326 494L298 540H326z" fill="#6DB52D"/>
+<path d="M339 1006L367 960H339z" fill="#6DB52D"/>
+<g>
+<path d="M138 1140v-28h124v28" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="138" cy="1180" r="54" fill="#447F17"/>
+<circle cx="262" cy="1180" r="54" fill="#447F17"/>
+</g>
+<g>
+<path d="M381 1140v-28h126v28" fill="none" stroke="#6DB52D" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="381" cy="1180" r="54" fill="#447F17"/>
+<circle cx="507" cy="1180" r="54" fill="#447F17"/>
+</g>
+</g>
+<path d="M566 84h166" fill="none" stroke="#5F5F5F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 11"/>
+<path d="M568 77.44L556 84L568 90.56z" fill="#141414"/>
+<path d="M734 77.44L746 84L734 90.56z" fill="#141414"/>
+<text x="650" y="58" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="500" fill="#141414">Wi-Fi</text>
+<text x="650" y="121" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">API cifrada</text>
+<rect x="762" y="26" width="166" height="114" rx="12" fill="#141414"/>
+<rect x="770" y="34" width="150" height="98" rx="5" fill="#FFFFFF"/>
+<rect x="776" y="41" width="66" height="25" rx="5" fill="none" stroke="#CFCFCF" stroke-width="1.6"/>
+<circle cx="789" cy="53.5" r="5.5" fill="#C2500C"/>
+<rect x="801" y="48" width="30" height="4" rx="2" fill="#141414"/>
+<rect x="801" y="56" width="20" height="3.5" rx="1.7" fill="#5F5F5F"/>
+<rect x="847" y="41" width="66" height="25" rx="5" fill="none" stroke="#CFCFCF" stroke-width="1.6"/>
+<circle cx="860" cy="53.5" r="5.5" fill="#1668C7"/>
+<rect x="872" y="48" width="30" height="4" rx="2" fill="#141414"/>
+<rect x="872" y="56" width="20" height="3.5" rx="1.7" fill="#5F5F5F"/>
+<rect x="776" y="70.5" width="66" height="25" rx="5" fill="none" stroke="#CFCFCF" stroke-width="1.6"/>
+<circle cx="789" cy="83" r="5.5" fill="#1668C7"/>
+<rect x="801" y="77.5" width="30" height="4" rx="2" fill="#141414"/>
+<rect x="801" y="85.5" width="20" height="3.5" rx="1.7" fill="#5F5F5F"/>
+<rect x="847" y="70.5" width="66" height="25" rx="5" fill="none" stroke="#CFCFCF" stroke-width="1.6"/>
+<circle cx="860" cy="83" r="5.5" fill="#5F5F5F"/>
+<rect x="872" y="77.5" width="30" height="4" rx="2" fill="#141414"/>
+<rect x="872" y="85.5" width="20" height="3.5" rx="1.7" fill="#5F5F5F"/>
+<rect x="776" y="100" width="66" height="25" rx="5" fill="none" stroke="#CFCFCF" stroke-width="1.6"/>
+<circle cx="789" cy="112.5" r="5.5" fill="#5F5F5F"/>
+<rect x="801" y="107" width="30" height="4" rx="2" fill="#141414"/>
+<rect x="801" y="115" width="20" height="3.5" rx="1.7" fill="#5F5F5F"/>
+<rect x="847" y="100" width="66" height="25" rx="5" fill="none" stroke="#CFCFCF" stroke-width="1.6"/>
+<circle cx="860" cy="112.5" r="5.5" fill="#C2500C"/>
+<rect x="872" y="107" width="30" height="4" rx="2" fill="#141414"/>
+<rect x="872" y="115" width="20" height="3.5" rx="1.7" fill="#5F5F5F"/>
+<text x="175" y="186" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#141414">Unidad exterior</text>
+<text x="175" y="212" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">la placa del compresor,</text>
+<text x="175" y="233" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">en los bornes H1 y H2</text>
+<text x="500" y="186" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#141414">Waveshare</text>
+<text x="500" y="212" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">ESP32-S3-RS485-CAN,</text>
+<text x="500" y="233" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">con ESPHome dentro</text>
+<text x="845" y="186" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#141414">Home Assistant</text>
+<text x="845" y="212" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">lecturas y mandos,</text>
+<text x="845" y="233" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#5F5F5F">en tu red y sin nube</text>
+</svg>

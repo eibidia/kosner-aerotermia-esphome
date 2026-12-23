@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 246" role="img" aria-label="Qué dicen los LED: ninguno encendido, sin corriente; PWR rojo y RS485 apagado, la placa no pregunta; RS485 solo verde, nadie contesta; RS485 verde y azul, hay conversación">
+<rect x="12" y="8" width="232" height="112" rx="12" fill="#17191B" stroke="#4A5159" stroke-width="2"/>
+<circle cx="82" cy="52" r="17" fill="#3A3F45" stroke="#6A7077" stroke-width="1.53"/>
+<circle cx="174" cy="52" r="17" fill="#3A3F45" stroke="#6A7077" stroke-width="1.53"/>
+<text x="82" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">RS485</text>
+<text x="174" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">PWR</text>
+<circle cx="29" cy="154" r="11.8" fill="none" stroke="#9A9A9A" stroke-width="2.4"/><path d="M24.58 149.58l8.84 8.84M33.42 149.58l-8.84 8.84" fill="none" stroke="#9A9A9A" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="52" y="161" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Sin corriente</text>
+<text x="16" y="190" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Ningún LED encendido.</text>
+<text x="16" y="211" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Revisa la fuente, o el</text>
+<text x="16" y="232" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">cable si va por USB-C</text>
+<rect x="260" y="8" width="232" height="112" rx="12" fill="#17191B" stroke="#4A5159" stroke-width="2"/>
+<circle cx="330" cy="52" r="17" fill="#3A3F45" stroke="#6A7077" stroke-width="1.53"/>
+<circle cx="422" cy="52" r="24.14" fill="#FF3B30" opacity=".28"/><circle cx="422" cy="52" r="17" fill="#FF3B30"/><circle cx="417.24" cy="47.24" r="5.1" fill="#FFFFFF" opacity=".75"/>
+<text x="330" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">RS485</text>
+<text x="422" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">PWR</text>
+<circle cx="277" cy="154" r="11.8" fill="none" stroke="#9A9A9A" stroke-width="2.4"/><path d="M272.58 149.58l8.84 8.84M281.42 149.58l-8.84 8.84" fill="none" stroke="#9A9A9A" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="161" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">No pregunta</text>
+<text x="264" y="190" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">PWR rojo, RS485 apagado.</text>
+<text x="264" y="211" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Falta grabar el firmware o</text>
+<text x="264" y="232" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">se han tocado los pines</text>
+<rect x="508" y="8" width="232" height="112" rx="12" fill="#17191B" stroke="#4A5159" stroke-width="2"/>
+<circle cx="578" cy="52" r="24.14" fill="#35C759" opacity=".28"/><circle cx="578" cy="52" r="17" fill="#35C759"/><circle cx="573.24" cy="47.24" r="5.1" fill="#FFFFFF" opacity=".75"/>
+<circle cx="670" cy="52" r="24.14" fill="#FF3B30" opacity=".28"/><circle cx="670" cy="52" r="17" fill="#FF3B30"/><circle cx="665.24" cy="47.24" r="5.1" fill="#FFFFFF" opacity=".75"/>
+<text x="578" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">RS485</text>
+<text x="670" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">PWR</text>
+<circle cx="525" cy="154" r="11.8" fill="none" stroke="#9A9A9A" stroke-width="2.4"/><path d="M520.58 149.58l8.84 8.84M529.42 149.58l-8.84 8.84" fill="none" stroke="#9A9A9A" stroke-width="2.34" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="548" y="161" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Nadie contesta</text>
+<text x="512" y="190" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Verde, pero nunca azul.</text>
+<text x="512" y="211" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">¿Es la placa exterior? Si</text>
+<text x="512" y="232" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">lo es, cruza los dos hilos</text>
+<rect x="756" y="8" width="232" height="112" rx="12" fill="#17191B" stroke="#4A5159" stroke-width="2"/>
+<path d="M808.93 69.07A24.14 24.14 0 0 1 843.07 34.93z" fill="#35C759" opacity=".28"/><path d="M808.93 69.07A24.14 24.14 0 0 0 843.07 34.93z" fill="#3D9BFF" opacity=".28"/><path d="M813.98 64.02A17 17 0 0 1 838.02 39.98z" fill="#35C759"/><path d="M813.98 64.02A17 17 0 0 0 838.02 39.98z" fill="#3D9BFF"/><circle cx="821.24" cy="47.24" r="5.1" fill="#FFFFFF" opacity=".75"/>
+<circle cx="918" cy="52" r="24.14" fill="#FF3B30" opacity=".28"/><circle cx="918" cy="52" r="17" fill="#FF3B30"/><circle cx="913.24" cy="47.24" r="5.1" fill="#FFFFFF" opacity=".75"/>
+<text x="826" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">RS485</text>
+<text x="918" y="102" text-anchor="middle" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" font-weight="600" fill="#ECECEC">PWR</text>
+<circle cx="773" cy="154" r="13" fill="#F2F2F2"/><path d="M767.15 154.26l4.16 4.42l7.8 -8.58" fill="none" stroke="#0D1117" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="161" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="20" font-weight="700" letter-spacing="-.3" fill="#F2F2F2">Hay conversación</text>
+<text x="760" y="190" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">Verde y azul se alternan</text>
+<text x="760" y="211" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">con cada lectura: el bus</text>
+<text x="760" y="232" font-family="Avenir Next,Avenir,Segoe UI,Helvetica Neue,Arial,sans-serif" font-size="15.5" fill="#9A9A9A">comunica</text>
+</svg>

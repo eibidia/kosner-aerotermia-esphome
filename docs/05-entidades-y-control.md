@@ -1,108 +1,197 @@
-# 5) Entidades y control en Home Assistant — Aerotermia
+# 5. Entidades y panel
 
-Cuando adoptas el dispositivo, en Home Assistant te aparecen dos grandes grupos: **cosas que lees** y **cosas que tocas**.
+Al añadir la placa, Home Assistant crea 42 entidades: 32 son lecturas y 10 son mandos. Todas llevan «Aero» delante del nombre. En la [guía 3](03-mapa-modbus.md) está el registro del que sale cada una.
 
-## Lo que lees (sensores)
+## Lo que lees
 
-- **Temperaturas**: agua de entrada (TA) y salida (TB), depósito de inercia (TE1), ACS (TW), batería exterior (T3), ambiente exterior (T4), descarga del compresor (TP), aspiración (TH) y el objetivo de salida de agua (TOut).
-- **Circuito frigorífico**: alta y baja presión, corriente y frecuencia del compresor, apertura de la EXV, velocidad del ventilador.
-- **Hidráulico**: caudal de agua, PWM y estado de la bomba, válvula de 4 vías, presión de agua.
-- **Estado y diagnóstico**: descongelación, anticongelación, retorno de aceite, desinfección… y los **códigos** de avería/protección ya traducidos a texto (ver [4) Códigos E/P](04-codigos-averia-proteccion.md)).
+| Grupo | Entidades |
+|---|---|
+| Agua | Agua entrada TA, Agua salida TB, Temp objetivo salida TOut, Depósito inercia TE1, Depósito ACS TW, Caudal agua, Presión agua salida, PWM bomba y Bomba principal |
+| Aire | Ambiente exterior T4 y Temp ambiente Tidr |
+| Compresor y gas | Frecuencia compresor, Corriente compresor, Descarga compresor TP, Succión TH, Bobina exterior T3, Alta presión, Baja presión, Apertura EXV, Velocidad ventilador y Válvula 4 vías |
+| Estado | Modo real (raw), Modo de control, Descongelación, Anticongelación, Desinfección ACS, Retorno de aceite y Temp baja (no arranca) |
+| Avisos | Avería, Códigos avería, Protección activa y Códigos protección ([qué significa cada uno](04-codigos-averia-proteccion.md)) |
 
-## Lo que tocas (control)
+No uses «Temp objetivo salida TOut» para saber a qué temperatura quiere llegar la máquina. En la mía copia la temperatura de salida del agua.
+
+## Lo que mandas
 
 | Entidad | Qué hace |
 |---|---|
-| **Modo** (select) | Calefacción · Refrigeración · Automático |
-| **Climatización** (switch) | Enciende/apaga la producción de clima |
-| **ACS** (switch) | Enciende/apaga el agua caliente sanitaria |
-| **Consigna calefacción** (number) | Temperatura de agua objetivo en calefacción |
-| **Consigna refrigeración** (number) | Temperatura de agua objetivo en refrigeración |
-| **Consigna ambiente** (number) | Temperatura ambiente objetivo (para control por curva) |
-| **Consigna ACS** (number) | Temperatura objetivo del ACS |
-| **Silencio** (select) | Apagado · Nivel 1 · Nivel 2 |
-| **Antilegionela** (switch) | Ciclo de desinfección del ACS |
-| **Apoyo eléctrico** (switch) | Resistencia eléctrica de apoyo forzada |
+| Modo | Calefacción, Refrigeración o Automático |
+| Climatización | Enciende o apaga la calefacción y la refrigeración |
+| ACS | Enciende o apaga el agua caliente |
+| Consigna calefacción | Temperatura del agua en calefacción |
+| Consigna refrigeración | Temperatura del agua en refrigeración |
+| Consigna ambiente | Temperatura de la casa, si la máquina trabaja por ambiente |
+| Consigna ACS | Temperatura del agua caliente |
+| Silencio | Apagado, Nivel 1 o Nivel 2, que es el más silencioso |
+| Desinfección ACS | Ciclo contra la legionela en el depósito |
+| Calentador apoyo | Fuerza la resistencia eléctrica de apoyo, que consume bastante |
 
-### Consigna de agua vs consigna de ambiente
+«Desinfección ACS» sale dos veces: el sensor dice si se está haciendo y el interruptor la pide.
 
-La máquina puede trabajar de dos maneras: fijando la **temperatura del agua** directamente, o fijando la **temperatura ambiente** y dejando que ella calcule el agua con su **curva de compensación** por temperatura exterior. Por eso hay consignas de las dos clases.
+### Consigna de agua o de ambiente
 
-Un sensor informativo, **Modo de control**, te dice en cuál está ahora mismo: *agua fija*, *agua + curva*, *ambiente fija* o *ambiente + curva*. Es útil para saber si tocar la "Consigna ambiente" va a tener efecto: si la máquina está en un modo de *agua*, mover la consigna de ambiente no hará nada.
+La máquina puede trabajar de dos maneras. En una le dices a qué temperatura quieres el agua. En la otra le dices a qué temperatura quieres la casa y ella calcula el agua.
 
-### Un par de avisos
-
-- **Silencio** tiene tres estados (apagado / nivel 1 / nivel 2). El nivel 2 es el más silencioso.
-- **Apoyo eléctrico**: consume bastante. Si lo pones en el panel, mételo con confirmación para no darle sin querer.
+«Modo de control» te dice en cuál está: *agua fija*, *agua + curva*, *ambiente fija* o *ambiente + curva*. Con curva, además, tiene en cuenta la temperatura de la calle. Si está en uno de agua, mover la consigna de ambiente no hace nada.
 
 ## Las tarjetas del panel
 
-Este es el panel que uso yo, montado solo con tarjetas *tile* nativas de Home Assistant (sin instalar nada de HACS):
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imgs/panel-mandos-oscuro.webp">
+    <img src="imgs/panel-mandos-claro.webp" width="420" alt="Tarjeta de mandos: consigna de ambiente, consigna de ACS, climatización, ACS, modo y silencio">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imgs/panel-lecturas-oscuro.webp">
+    <img src="imgs/panel-lecturas-claro.webp" width="420" alt="Tarjeta de lecturas: agua de salida y de entrada, depósito de ACS, exterior, compresor, caudal, presión del agua, modo de control, averías y protecciones">
+  </picture>
+</p>
 
-<img src="imgs/panel-home-assistant.png" alt="Panel de la aerotermia en Home Assistant" width="520">
+Están hechas con las tarjetas que trae Home Assistant, sin instalar nada más. Edita tu panel, añade una tarjeta **Manual** y pega el YAML de cada una.
 
-El YAML, para pegarlo en una tarjeta manual (o sección por sección con el editor visual). Los `entity_id` pueden variar según cómo hayas llamado al dispositivo al adoptarlo: compruébalos en **Ajustes → Dispositivos y servicios → ESPHome → Aerotermia** y ajusta.
+Los identificadores salen del nombre que trae la placa, «Aerotermia RS485». Si lo has cambiado, mira cómo se llaman las tuyas en **Configuración → Dispositivos y servicios → ESPHome** y ajústalos.
+
+### Mandos
 
 ```yaml
-type: grid
-columns: 2
-square: false
+type: vertical-stack
 cards:
-  - type: tile
-    entity: number.aero_consigna_ambiente
-    name: Consigna ambiente
-    features:
-      - type: numeric-input
-        style: buttons
-  - type: tile
-    entity: number.aero_consigna_acs
-    name: Consigna ACS
-    color: amber
-    features:
-      - type: numeric-input
-        style: buttons
-  - type: tile
-    entity: switch.aero_climatizacion
-    name: Climatización
-    features:
-      - type: toggle
-  - type: tile
-    entity: switch.aero_acs
-    name: ACS
-    color: amber
-    features:
-      - type: toggle
-  - type: tile
-    entity: select.aero_silencio
-    name: Silencio
-    features:
-      - type: select-options
-  - type: tile
-    entity: sensor.aero_modo_de_control
-    name: Modo de control
-  - type: tile
-    entity: select.aero_modo
-    name: Modo
-    features:
-      - type: select-options
-  - type: tile
-    entity: sensor.aero_temp_objetivo_salida_tout
-    name: Objetivo agua
-  - type: tile
-    entity: switch.aero_desinfeccion_acs
-    name: Antilegionela
-  - type: tile
-    entity: switch.aero_calentador_apoyo
-    name: Apoyo eléctrico
+  - type: heading
+    heading: Mandos
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: number.aerotermia_rs485_aero_consigna_ambiente
+        name: Consigna ambiente
+        icon: mdi:home-thermometer
+        color: green
+        features:
+          - type: numeric-input
+            style: buttons
+      - type: tile
+        entity: number.aerotermia_rs485_aero_consigna_acs
+        name: Consigna ACS
+        icon: mdi:thermometer-water
+        color: amber
+        features:
+          - type: numeric-input
+            style: buttons
+      - type: tile
+        entity: switch.aerotermia_rs485_aero_climatizacion
+        name: Climatización
+        icon: mdi:hvac
+        color: blue
+        features:
+          - type: toggle
+      - type: tile
+        entity: switch.aerotermia_rs485_aero_acs
+        name: ACS
+        icon: mdi:water-boiler
+        color: amber
+        features:
+          - type: toggle
+      - type: tile
+        entity: select.aerotermia_rs485_aero_modo
+        name: Modo
+        icon: mdi:sun-snowflake-variant
+        color: deep-orange
+        features:
+          - type: select-options
+      - type: tile
+        entity: select.aerotermia_rs485_aero_silencio
+        name: Silencio
+        icon: mdi:volume-low
+        color: indigo
+        features:
+          - type: select-options
 ```
 
-Detalles del montaje:
+### Lecturas
 
-- Las dos consignas llevan la función *numeric-input* en modo botones (el − / valor / + que se ve en la captura).
-- **Climatización** y **ACS** llevan la función *toggle*; a la de ACS le va bien `color: amber` para distinguir clima de agua caliente.
-- **Silencio** y **Modo** usan *select-options*, que mete el desplegable dentro de la propia tarjeta.
-- **Antilegionela** y **Apoyo eléctrico** son los switches de desinfección y resistencia de apoyo renombrados en la tarjeta. Al de apoyo, mejor añádele confirmación (`confirmation: true` no existe en tile; hazlo con *tap action → más información* o déjalo sin función de toggle para que no se active de un toque).
+```yaml
+type: vertical-stack
+cards:
+  - type: heading
+    heading: Lecturas
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_agua_salida_tb
+        name: Agua de salida
+        icon: mdi:thermometer-chevron-up
+        color: deep-orange
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_agua_entrada_ta
+        name: Agua de entrada
+        icon: mdi:thermometer-chevron-down
+        color: blue
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_deposito_acs_tw
+        name: Depósito ACS
+        icon: mdi:water-boiler
+        color: amber
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_ambiente_exterior_t4
+        name: Exterior
+        icon: mdi:thermometer
+        color: light-blue
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_frecuencia_compresor
+        name: Compresor
+        icon: mdi:sine-wave
+        color: indigo
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_caudal_agua
+        name: Caudal
+        icon: mdi:waves-arrow-right
+        color: cyan
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_presion_agua_salida
+        name: Presión del agua
+        icon: mdi:gauge
+        color: blue-grey
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_modo_de_control
+        name: Modo de control
+        icon: mdi:tune-variant
+        color: teal
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_codigos_averia
+        name: Averías
+        icon: mdi:alert-circle-check-outline
+        color: green
+      - type: tile
+        entity: sensor.aerotermia_rs485_aero_codigos_proteccion
+        name: Protecciones
+        icon: mdi:shield-check-outline
+        color: green
+```
+
+### Desinfección y apoyo eléctrico
+
+No están en la tarjeta de mandos porque un toque en el icono los enciende, y el apoyo consume bastante. Si los quieres a mano, ponlos con confirmación:
+
+```yaml
+type: tile
+entity: switch.aerotermia_rs485_aero_calentador_apoyo
+name: Apoyo eléctrico
+icon: mdi:heating-coil
+color: red
+icon_tap_action:
+  action: toggle
+  confirmation:
+    text: ¿Cambiar el apoyo eléctrico?
+```
+
+Para la desinfección es igual, con `switch.aerotermia_rs485_aero_desinfeccion_acs`.
 
 ---
 
-⬅️ Antes: [4) Códigos de avería y protección](04-codigos-averia-proteccion.md)
+Anterior: [4. Averías y protecciones](04-codigos-averia-proteccion.md) · [Volver al inicio](../README.md)

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Qué mirar cuando no contesta
+    url: https://github.com/eibidia/kosner-aerotermia-esphome/blob/main/docs/01-conexiones-fisicas.md#paso-8--si-no-comunica
+    about: Las cinco comprobaciones, en orden. Empieza por aquí si no llega ninguna lectura.

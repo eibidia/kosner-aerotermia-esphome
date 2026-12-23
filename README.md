@@ -1,69 +1,154 @@
-# Aerotermia Kosner AQUARIS D HT R‑290 en Home Assistant (RS485 / Modbus)
+<div align="center">
 
-Así es como metí mi aerotermia **Kosner AQUARIS D HT R‑290 MONOBLOC** en Home Assistant: todo en local, sin nube de por medio. Una Waveshare con ESP32 y RS485 integrado, ESPHome, y a hablar Modbus RTU con la máquina. Se leen todos los sensores y, además, se puede **controlar** (modo, consignas, ACS, modo silencio y demás).
+# Aerotermia Kosner en Home Assistant
 
-Lo he documentado pensando en quien empieza. Vas desde por dónde entran los cables hasta ver las entidades en Home Assistant, sin saltarte pasos.
+Lee y controla una Kosner AQUARIS D HT R-290 desde Home Assistant,<br>con una placa Waveshare y ESPHome. En tu red y sin nube.
 
-![ESPHome](https://img.shields.io/badge/ESPHome-2026.x-blue) ![Home Assistant](https://img.shields.io/badge/Home%20Assistant-local-41BDF5) ![Licencia](https://img.shields.io/badge/licencia-MIT-green)
+[![Placa: Waveshare ESP32-S3-RS485-CAN](https://img.shields.io/badge/placa-Waveshare_ESP32--S3--RS485--CAN-5f5f5f)](#la-placa-es-siempre-la-misma)
+[![ESPHome 2026](https://img.shields.io/badge/ESPHome-2026.x-5f5f5f)](docs/02-configuracion-esphome.md)
+[![Bus: Modbus RTU](https://img.shields.io/badge/bus-Modbus_RTU-5f5f5f)](docs/03-mapa-modbus.md)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-5f5f5f)](LICENSE)
 
-Así queda el panel en Home Assistant (el YAML de las tarjetas está en la [guía 5](docs/05-entidades-y-control.md#las-tarjetas-del-panel)):
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/portada-oscuro.webp">
+  <img src="docs/imgs/portada-claro.webp" width="880" alt="La Waveshare ESP32-S3-RS485-CAN, con sus dos hilos en los bornes B- y A+, junto a un panel de Home Assistant con los mandos y las lecturas de la aerotermia">
+</picture>
 
-<img src="docs/imgs/panel-home-assistant.png" alt="Panel de la aerotermia en Home Assistant" width="520">
+</div>
 
----
+La Waveshare se conecta con dos hilos a la unidad exterior de la aerotermia y cada 30 segundos le pregunta cómo está. Home Assistant recibe las temperaturas, el caudal, las presiones y las averías, y desde él cambias el modo, las consignas, el agua caliente o el silencio.
 
-## ⚠️ Antes de meter mano
+Lo tengo funcionando en casa. Las guías están pensadas para quien empieza: van desde qué borne es cada cosa hasta el panel ya montado.
 
-- **Hay 230 V y hay propano.** Te vas a conectar al bus RS485 de una máquina enchufada a la red y con circuito de refrigerante R‑290 (propano, que es inflamable). Abrir el equipo puede **cargarte la garantía** y, si lo haces mal, es peligroso de verdad. Va bajo tu responsabilidad; si dudas, que lo vea un instalador.
-- **Conecta en la unidad exterior, la que lleva el compresor.** En el monobloc hay **dos placas con la misma regleta** (`GND · L_A · L_B · H1 · H2`): la del depósito o unidad interior y la de la **unidad exterior**, dentro de la máquina. El Modbus contesta en los **H1/H2 de la exterior**; en los de la interior no contestó nada en las pruebas de otros usuarios ([issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2)). Si el ESP arranca pero no llega ni un byte («Stop waiting for response» en el log), empieza por revisar esto.
-- **Primero lee, luego escribe.** Empieza leyendo registros y entendiendo qué es cada cosa. No toques consignas hasta tener el mapa Modbus claro.
-- **Esto no es oficial de Kosner.** Es un proyecto de aficionado, sin ninguna relación con el fabricante. "Kosner" y "AQUARIS" son de sus dueños.
-- **Sobre el manual.** Las tablas de registros y códigos salen de mis notas observando la máquina con el manual al lado; no hay páginas del manual copiadas aquí.
+## La placa es siempre la misma
 
----
+Todo lo que hay en este repositorio, el firmware, los esquemas y las fotos, está hecho con una **Waveshare ESP32-S3-RS485-CAN**. Lleva dentro el ESP32-S3 y el RS485 aislado, y se conecta con bornes de tornillo. No hay que soldar nada ni añadir un transceptor.
 
-## Qué necesitas (hardware)
+<p align="center">
+  <img src="docs/imgs/foto-waveshare.webp" width="430" alt="Dos Waveshare ESP32-S3-RS485-CAN en carril DIN, con los cables en los bornes de alimentación y de RS485">
+  <br>
+  <sub>Las dos de mi cuadro. Para la aerotermia hace falta una; la otra lleva el <a href="https://github.com/eibidia/kosner-fancoil-esphome">fancoil</a>.</sub>
+</p>
 
-Para la aerotermia uso **un Waveshare ESP32-S3-RS485-CAN**, con el transceptor RS485 integrado y aislado. El segundo módulo que se ve en las fotos lo uso para el fancoil. [Fotos del cuadro y de los módulos](https://github.com/eibidia/kosner-aerotermia-esphome/issues/1#issuecomment-6831825596) · [Proyecto del fancoil](https://github.com/eibidia/kosner-fancoil-esphome)
+En el firmware verás `board: esp32-s3-devkitc-1`. No es otra placa: es el nombre del perfil genérico que usa ESPHome para los ESP32-S3, y con la Waveshare se deja así.
 
-| Pieza | Detalle |
+El montaje con un ESP32-S3 suelto y un transceptor aparte no está cubierto aquí. Si vas por ese camino, usa un transceptor de 3,3 V, como el MAX3485. Un MAX485 alimentado a 5 V mete 5 V en un pin de 3,3 V y puede dañar el ESP32-S3 ([issue 1](https://github.com/eibidia/kosner-aerotermia-esphome/issues/1)).
+
+## Qué hace
+
+- Lee temperaturas, presiones, caudal, corriente y frecuencia del compresor. Son 42 entidades, contando los mandos.
+- Escribe en la máquina: modo, consignas de agua, de ambiente y de ACS, silencio, desinfección del ACS y apoyo eléctrico.
+- Da las averías y las protecciones con su código, como `E03` o `P10`. En la [guía 4](docs/04-codigos-averia-proteccion.md) está qué significa cada uno.
+- Convive con el mando cableado, que sigue funcionando como antes.
+- No necesita internet: la placa y Home Assistant hablan dentro de tu red.
+
+## Cómo funciona
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/como-funciona-oscuro.svg">
+    <img src="docs/imgs/como-funciona-claro.svg" width="880" alt="La unidad exterior habla Modbus RTU por dos hilos RS485 con la Waveshare, y la Waveshare habla por Wi-Fi con Home Assistant">
+  </picture>
+</p>
+
+La máquina habla Modbus RTU por RS485, un bus de dos hilos. La Waveshare hace las preguntas, convierte las respuestas en entidades y las manda a Home Assistant por Wi-Fi, con la API cifrada de ESPHome. Cuando cambias algo en Home Assistant, la orden hace el camino contrario.
+
+## Antes de empezar
+
+> [!WARNING]
+> Dentro de la máquina hay tensión de red y propano (R-290), que es inflamable. Córtale la corriente antes de abrirla. Abrirla también puede costarte la garantía. Si tienes dudas, que lo haga un instalador.
+
+Empieza por leer. Lo que escribes desde Home Assistant le llega a la máquina de verdad, así que no toques las consignas hasta saber [qué es cada registro](docs/03-mapa-modbus.md).
+
+| Necesitas | Detalle |
 |---|---|
-| Waveshare ESP32-S3-RS485-CAN | ESP32‑S3 con RS485 aislado y 16 MB de flash (en ESPHome: `board: esp32-s3-devkitc-1`). [Documentación](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN) |
-| Alimentación | USB‑C de 5 V o su borne de 7 a 36 V CC (yo, una fuente de unos 12 V en carril DIN). **Solo una de las dos a la vez** |
-| Cable de par trenzado | Para el bus A/B hasta la placa de la unidad exterior de la aerotermia |
+| Waveshare ESP32-S3-RS485-CAN | [Documentación oficial](https://www.waveshare.com/wiki/ESP32-S3-RS485-CAN) |
+| Alimentación | Una fuente de 7 a 36 V CC para el borne, o un cargador USB-C de 5 V. Una de las dos, **nunca las dos a la vez**. Yo uso una fuente de unos 12 V en carril DIN |
+| Cable para el bus | Un par trenzado. Si el tramo es largo, también apantallado: el mío mide unos 12 m y es un BUS/KNX de dos hilos |
+| Cable USB-C de datos | Para grabar el firmware la primera vez |
+| ESPHome | Como aplicación de Home Assistant o en tu ordenador |
 
-El bus de esta máquina va en **Modbus RTU, dirección 251, 9600 8N2**. El detalle fino y las fotos, en la guía de conexiones.
+No alimentes la Waveshare desde los 5 V de la placa de la aerotermia: no funciona bien.
 
-> ¿Prefieres un ESP32-S3 DevKitC con un transceptor RS485 suelto? Esta guía no lo cubre. Si lo montas, usa un transceptor de **3,3 V** (tipo MAX3485) o adapta el nivel de `RO`: un MAX485 alimentado a 5 V mete 5 V en un pin de 3,3 V del ESP32-S3 y puede dañarlo (ver [issue 1](https://github.com/eibidia/kosner-aerotermia-esphome/issues/1)).
+## Dónde se conecta
 
----
+La máquina tiene dos placas con la misma regleta, `GND · L_A · L_B · H1 · H2`, y el Modbus solo contesta en una: la de la **unidad exterior**, la que lleva el compresor.
 
-## Cómo está organizado esto
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/dos-placas-oscuro.svg">
+    <img src="docs/imgs/dos-placas-claro.svg" width="880" alt="Las dos regletas son iguales. En la de la unidad exterior, H1 y H2 contestan. En la del depósito o unidad interior, donde va el mando cableado, no contesta nada">
+  </picture>
+</p>
 
-Dos partes bien separadas: por un lado el cableado, por otro la configuración en Home Assistant.
+De la Waveshare a esa regleta van dos hilos: `A+` a `H2` y `B-` a `H1`.
 
-| Documento | De qué va |
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/cableado-oscuro.svg">
+    <img src="docs/imgs/cableado-claro.svg" width="880" alt="Cableado completo: A+ a H2 y B- a H1 con un par trenzado, y la Waveshare alimentada por el borne de 7 a 36 V o por USB-C, nunca por los dos a la vez">
+  </picture>
+</p>
+
+## En cuatro pasos
+
+1. Graba la Waveshare en la mesa, antes de montarla, con un cable USB-C. La [guía 2](docs/02-configuracion-esphome.md) explica dónde van tu Wi-Fi y tus claves.
+2. Corta la corriente de la máquina y lleva los dos hilos hasta la placa de la unidad exterior. La [guía 1](docs/01-conexiones-fisicas.md) tiene las fotos y cada borne señalado.
+3. Desconecta el USB-C, alimenta la Waveshare por su borne y vuelve a dar corriente a la máquina.
+4. Home Assistant descubre la placa sola. Acéptala y pega las tarjetas de la [guía 5](docs/05-entidades-y-control.md#las-tarjetas-del-panel).
+
+## El panel
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/panel-mandos-oscuro.webp">
+    <img src="docs/imgs/panel-mandos-claro.webp" width="420" alt="Tarjeta de mandos: consigna de ambiente, consigna de ACS, climatización, ACS, modo y silencio">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/panel-lecturas-oscuro.webp">
+    <img src="docs/imgs/panel-lecturas-claro.webp" width="420" alt="Tarjeta de lecturas: agua de salida y de entrada, depósito de ACS, exterior, compresor, caudal, presión del agua, modo de control, averías y protecciones">
+  </picture>
+</p>
+
+Las dos tarjetas usan solo lo que trae Home Assistant. El YAML para copiar y pegar está en la [guía 5](docs/05-entidades-y-control.md#las-tarjetas-del-panel).
+
+## Si no contesta
+
+Mira los LED de la Waveshare:
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/leds-oscuro.svg">
+    <img src="docs/imgs/leds-claro.svg" width="880" alt="Ningún LED: sin corriente. PWR rojo y RS485 apagado: la placa no pregunta. RS485 verde y nunca azul: nadie contesta. RS485 verde y azul: hay conversación">
+  </picture>
+</p>
+
+Si el RS485 se pone verde y nunca azul, comprueba primero que estás en la placa de la unidad exterior. Si lo estás, cruza los dos hilos. Lo siguiente es cambiar el jumper de 120 Ω: a mí me funciona puesto y a otro usuario, quitado. El resto de comprobaciones está en el [paso 8 de la guía 1](docs/01-conexiones-fisicas.md#paso-8--si-no-comunica).
+
+## En qué máquinas funciona
+
+| AQUARIS D HT R-290 Monobloc | Cómo va |
 |---|---|
-| [`docs/01-conexiones-fisicas.md`](docs/01-conexiones-fisicas.md) | Dónde van los cables RS485 (bornes H1/H2 de la unidad exterior), la Waveshare y fotos del montaje |
-| [`docs/02-configuracion-esphome.md`](docs/02-configuracion-esphome.md) | Instalar ESPHome, el `secrets.yaml`, flashear la placa y adoptarla en Home Assistant |
-| [`docs/03-mapa-modbus.md`](docs/03-mapa-modbus.md) | Tablas de registros **3X (lectura)** y **4X (escritura/control)** con sus escalas |
-| [`docs/04-codigos-averia-proteccion.md`](docs/04-codigos-averia-proteccion.md) | Códigos **E (avería)** y **P (protección)** |
-| [`docs/05-entidades-y-control.md`](docs/05-entidades-y-control.md) | Qué entidades salen en HA, cómo tocar modo/consignas/ACS/silencio y el YAML del panel |
-| [`esphome/aerotermia.yaml`](esphome/aerotermia.yaml) | El firmware ESPHome completo |
+| 16 kW trifásica | Lecturas y control. Es la mía |
+| 12 kW con depósito Konnect 170/50 | Llegan todas las lecturas ([issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2)) |
+| 9 kW con interior Integra | La placa interior no contesta y falta probar la exterior ([issue 2](https://github.com/eibidia/kosner-aerotermia-esphome/issues/2)) |
 
----
+Si tienes otra, [cuéntame cómo te ha ido](https://github.com/eibidia/kosner-aerotermia-esphome/issues/new/choose) y la apunto.
 
-## En cuatro pasos (si ya te manejas)
+## Las guías
 
-1. **Conecta** la Waveshare a los bornes **H1/H2 de la placa de la unidad exterior**, la del compresor, y no a los de la interior. → [guía](docs/01-conexiones-fisicas.md)
-2. `cp secrets.yaml.example secrets.yaml` y mete tu WiFi y tus claves (ese fichero está en `.gitignore`, no se sube).
-3. Flashea `esphome/aerotermia.yaml` con ESPHome. → [guía](docs/02-configuracion-esphome.md)
-4. Home Assistant descubre el dispositivo solo. Lo adoptas y aparecen todos los sensores y controles.
+| Guía | Qué hay dentro |
+|---|---|
+| [1. Conexiones físicas](docs/01-conexiones-fisicas.md) | Los bornes, las fotos del montaje y qué mirar si no contesta |
+| [2. Grabar la placa](docs/02-configuracion-esphome.md) | ESPHome, tus claves, la primera grabación y Home Assistant |
+| [3. Mapa Modbus](docs/03-mapa-modbus.md) | Los registros que se leen y se escriben, con sus escalas |
+| [4. Averías y protecciones](docs/04-codigos-averia-proteccion.md) | Qué significa cada código `E` y `P` |
+| [5. Entidades y panel](docs/05-entidades-y-control.md) | Las 42 entidades y el YAML de las tarjetas |
 
-Y si te apetece, luego montas tarjetas de panel para el clima y el ACS.
+El firmware es un solo fichero: [`esphome/aerotermia.yaml`](esphome/aerotermia.yaml).
 
----
+## Sobre este proyecto
 
-## Gracias y aportes
+Sale de trastear con mi máquina e ir tomando notas, con el manual al lado. Las tablas de registros y códigos son mías y aquí no hay páginas del manual copiadas. No tengo ninguna relación con Kosner: Kosner y AQUARIS son marcas de sus dueños.
 
-Todo esto sale de trastear e ir documentando. Si mejoras algo, los PR son bienvenidos. Sin garantías (licencia MIT).
+Los valores que se ven en las imágenes son de ejemplo. Si mejoras algo, manda un PR. La licencia es [MIT](LICENSE), sin garantías.
