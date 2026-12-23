@@ -102,11 +102,11 @@ De la Waveshare a esa regleta van dos hilos: `A+` a `H2` y `B-` a `H1`.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/panel-mandos-oscuro.webp">
-    <img src="docs/imgs/panel-mandos-claro.webp" width="420" alt="Tarjeta de mandos: consigna de ambiente, consigna de ACS, climatización, ACS, modo y silencio">
+    <img src="docs/imgs/panel-mandos-claro.webp" width="410" alt="Tarjeta de mandos: consigna de ambiente, consigna de ACS, climatización, ACS, modo y silencio">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/imgs/panel-lecturas-oscuro.webp">
-    <img src="docs/imgs/panel-lecturas-claro.webp" width="420" alt="Tarjeta de lecturas: agua de salida y de entrada, depósito de ACS, exterior, compresor, caudal, presión del agua, modo de control, averías y protecciones">
+    <img src="docs/imgs/panel-lecturas-claro.webp" width="410" alt="Tarjeta de lecturas: agua de salida y de entrada, depósito de ACS, exterior, compresor, caudal, presión del agua, modo de control, averías y protecciones">
   </picture>
 </p>
 

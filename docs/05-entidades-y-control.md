@@ -42,11 +42,11 @@ La máquina puede trabajar de dos maneras. En una le dices a qué temperatura qu
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="imgs/panel-mandos-oscuro.webp">
-    <img src="imgs/panel-mandos-claro.webp" width="420" alt="Tarjeta de mandos: consigna de ambiente, consigna de ACS, climatización, ACS, modo y silencio">
+    <img src="imgs/panel-mandos-claro.webp" width="410" alt="Tarjeta de mandos: consigna de ambiente, consigna de ACS, climatización, ACS, modo y silencio">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="imgs/panel-lecturas-oscuro.webp">
-    <img src="imgs/panel-lecturas-claro.webp" width="420" alt="Tarjeta de lecturas: agua de salida y de entrada, depósito de ACS, exterior, compresor, caudal, presión del agua, modo de control, averías y protecciones">
+    <img src="imgs/panel-lecturas-claro.webp" width="410" alt="Tarjeta de lecturas: agua de salida y de entrada, depósito de ACS, exterior, compresor, caudal, presión del agua, modo de control, averías y protecciones">
   </picture>
 </p>
 
